@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escritorio y Notas | Folio</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1e3025">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules/notes/notes.css?v=1">
+    <script src="core/theme.js?v=1"></script>
+</head>
+<body class="notes-body">
+
+    <div class="notes-app">
+        <!-- BARRA LATERAL: ESCRITORIO Y SECCIONES -->
+        <aside class="notes-sidebar" id="notes-sidebar">
+            <div class="notes-brand">
+                <a href="index.html?switch=portal" class="notes-back-link">← Folio</a>
+                <h1>Cuaderno</h1>
+                <p class="notes-brand-sub">Escritorio personal</p>
+            </div>
+
+            <button type="button" id="notes-new-btn" class="notes-primary-btn">+ Nueva nota</button>
+
+            <nav class="notes-nav">
+                <div class="notes-nav-group">
+                    <span class="notes-nav-label">Vistas</span>
+                    <button type="button" class="notes-nav-item active" data-view="home">⌂ Escritorio</button>
+                    <button type="button" class="notes-nav-item" data-view="favs">★ Favoritos</button>
+                    <button type="button" class="notes-nav-item" data-view="calendar">◫ Calendario</button>
+                    <button type="button" class="notes-nav-item" data-view="inspo">✦ Rincón de inspiración</button>
+                </div>
+
+                <div class="notes-nav-group">
+                    <span class="notes-nav-label">Secciones</span>
+                    <button type="button" class="notes-nav-item" data-view="sec:diario">1. Diario y pensamientos</button>
+                    <button type="button" class="notes-nav-item" data-view="sec:lecturas">2. Lecturas y literatura</button>
+                    <button type="button" class="notes-nav-item" data-view="sec:ideas">3. Ideas y creatividad</button>
+                    <button type="button" class="notes-nav-item" data-view="sec:estudios">4. Estudios</button>
+                    <button type="button" class="notes-nav-item" data-view="sec:colecciones">5. Colecciones personales</button>
+                </div>
+
+                <div class="notes-nav-group">
+                    <span class="notes-nav-label">Archivo</span>
+                    <button type="button" class="notes-nav-item" data-view="archived">▤ Archivadas</button>
+                    <button type="button" class="notes-nav-item" data-view="trash">⌫ Papelera</button>
+                </div>
+            </nav>
+
+            <div class="notes-sidebar-footer">
+                <div id="cloud-sync-widget" class="cloud-sync-widget"></div>
+                <div class="notes-footer-actions">
+                    <button type="button" id="notes-export-btn" class="notes-icon-btn" title="Exportar respaldo JSON">⇩ Respaldo</button>
+                    <button type="button" id="notes-theme-btn" class="notes-icon-btn" title="Cambiar modo claro/oscuro">☾ Tema</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="notes-main">
+            <header class="notes-topbar">
+                <button type="button" id="notes-menu-toggle" class="notes-menu-toggle" aria-label="Menú">☰</button>
+                <div class="notes-search-wrap">
+                    <input type="search" id="notes-search" placeholder="Buscar por título, contenido o etiqueta..." autocomplete="off">
+                </div>
+                <div class="notes-topbar-actions">
+                    <select id="notes-template-select" class="notes-select" aria-label="Crear desde plantilla">
+                        <option value="">Plantilla rápida…</option>
+                        <option value="diario">Entrada de diario</option>
+                        <option value="resena">Reseña de lectura</option>
+                        <option value="idea">Idea / Sol Verde</option>
+                        <option value="apunte">Apunte de clase (UCR)</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- CONTENEDOR DINÁMICO -->
+            <div id="notes-view-container" class="notes-view-container"></div>
+        </main>
+    </div>
+
+    <!-- MODAL: EDITOR ENRIQUECIDO DE NOTA -->
+    <div id="note-editor-modal" class="notes-modal-backdrop" aria-hidden="true">
+        <div class="notes-editor-shell" role="dialog" aria-modal="true">
+            <header class="notes-editor-header">
+                <div class="notes-editor-meta-top">
+                    <select id="ne-section" class="notes-select">
+                        <option value="diario">Diario y pensamientos</option>
+                        <option value="lecturas">Lecturas y literatura</option>
+                        <option value="ideas">Ideas y creatividad</option>
+                        <option value="estudios">Estudios</option>
+                        <option value="colecciones">Colecciones personales</option>
+                    </select>
+                    <button type="button" id="ne-fav-btn" class="notes-chip-btn" title="Marcar como favorita">☆ Favorita</button>
+                    <button type="button" id="ne-archive-btn" class="notes-chip-btn" title="Archivar">▤</button>
+                    <button type="button" id="ne-trash-btn" class="notes-chip-btn danger" title="Mover a papelera">⌫</button>
+                </div>
+                <div class="notes-editor-actions">
+                    <span id="ne-saved-status" class="notes-saved-status">Sin cambios</span>
+                    <button type="button" id="ne-save-btn" class="notes-primary-btn small">Guardar</button>
+                    <button type="button" id="ne-close-btn" class="notes-chip-btn" aria-label="Cerrar">✕</button>
+                </div>
+            </header>
+
+            <div class="notes-editor-body">
+                <input type="text" id="ne-title" class="notes-title-input" placeholder="Título de la nota…">
+
+                <div class="notes-toolbar" role="toolbar" aria-label="Formato de texto">
+                    <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+                    <button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button>
+                    <button type="button" data-cmd="underline" title="Subrayado"><u>U</u></button>
+                    <span class="tb-sep"></span>
+                    <button type="button" data-cmd="formatBlock" data-val="H2" title="Título">H2</button>
+                    <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Cita">“”</button>
+                    <button type="button" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+                    <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+                    <span class="tb-sep"></span>
+                    <button type="button" id="ne-add-img-btn" title="Insertar imagen por URL">🖼 Imagen</button>
+                    <button type="button" id="ne-add-link-note-btn" title="Enlazar otra nota">🔗 Enlazar nota</button>
+                </div>
+
+                <div id="ne-content" class="notes-richtext" contenteditable="true" data-placeholder="Empieza a escribir…"></div>
+
+                <div class="notes-editor-footer-fields">
+                    <label class="notes-field">
+                        <span>Etiquetas (separadas por coma)</span>
+                        <input type="text" id="ne-tags" placeholder="ej. sol-verde, lectura, economia, invierno">
+                    </label>
+                    <label class="notes-field">
+                        <span>Imágenes / Adjuntos (URLs, una por línea)</span>
+                        <textarea id="ne-attachments" rows="2" placeholder="https://…"></textarea>
+                    </label>
+                    <div id="ne-linked-notes-box" class="notes-linked-box"></div>
+                    <div id="ne-dates-info" class="notes-dates-info"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NUEVO ELEMENTO EN RINCÓN DE INSPIRACIÓN -->
+    <div id="inspo-modal" class="notes-modal-backdrop" aria-hidden="true">
+        <div class="notes-small-modal">
+            <header class="notes-editor-header">
+                <h3>Añadir al Rincón de Inspiración</h3>
+                <button type="button" id="inspo-close-btn" class="notes-chip-btn">✕</button>
+            </header>
+            <form id="inspo-form" class="notes-inspo-form">
+                <label>Tipo
+                    <select id="inspo-type" class="notes-select">
+                        <option value="fragmento">Fragmento literario</option>
+                        <option value="imagen">Fotografía / Escenario</option>
+                        <option value="cancion">Canción</option>
+                        <option value="paleta">Paleta de colores</option>
+                        <option value="idea">Idea suelta</option>
+                    </select>
+                </label>
+                <label>Título o fuente
+                    <input type="text" id="inspo-title" required placeholder="Ej. Cita de La Rueda del Tiempo">
+                </label>
+                <label>Contenido / Nota / Colores hex (ej. #2c4a38, #f3e9d2, #b58d46)
+                    <textarea id="inspo-body" rows="4" placeholder="Escribe el fragmento, la idea o los códigos hexadecimales…"></textarea>
+                </label>
+                <label>URL de imagen o enlace (opcional)
+                    <input type="url" id="inspo-url" placeholder="https://…">
+                </label>
+                <div class="notes-form-actions">
+                    <button type="submit" class="notes-primary-btn">Guardar</button>
+                    <button type="button" id="inspo-cancel-btn" class="notes-chip-btn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="save-message" class="save-message" role="status" aria-live="polite"></div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/registry.js?v=19"></script>
+    <script src="core/utils.js?v=19"></script>
+    <script src="core/sync.js?v=19"></script>
+    <script src="modules/notes/notes.js?v=1"></script>
+    <script src="boot.js?v=19"></script>
+    <script src="core/global-search.js?v=19"></script>
+</body>
+</html>

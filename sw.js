@@ -1,16 +1,16 @@
 /* Folio · service worker */
-const VERSION = "19";
+const VERSION = "20";
 const CACHE = "folio-v" + VERSION;
 
 const APP_SHELL = [
-    "./", "index.html", "section.html", "entry.html", "admin.html", "lecturas.html", "modules/graph/graph.js", "modules/games/games.css", "modules/games/games.js", "core/global-search.js", "grafo.html", "juegos.html",
+    "./", "index.html", "section.html", "entry.html", "admin.html", "notas.html", "lecturas.html", "modules/graph/graph.js", "modules/games/games.css", "modules/games/games.js", "core/global-search.js", "grafo.html", "juegos.html",
     "style.css", "apps-script-config.js", "boot.js", "manifest.webmanifest",
     "core/registry.js", "core/utils.js", "core/sync.js", "core/theme.js",
     "core/modules-menu.js", "core/coverflow.css", "core/coverflow.js",
     "modules/compendium/data.js", "modules/compendium/wiki.js", "modules/compendium/graphics.js",
     "modules/compendium/portal.js", "modules/compendium/section.js", "modules/compendium/entry.js",
     "modules/compendium/admin.js", "modules/compendium/index.js", "modules/compendium/export.js",
-    "modules/reads/reads.js", "modules/reads/reads.css",
+    "modules/reads/reads.js","modules/notes/notes.js", "modules/reads/reads.css","modules/notes/notes.css",
     "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
 

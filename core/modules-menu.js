@@ -61,6 +61,16 @@ window.PERSONAL_MODULES = [
         icon: "✎"
     },
     {
+        id: "notes",
+        title: "Escritorio",
+        subtitle: "Notas, diario e ideas",
+        badge: "CUADERNO",
+        href: "notas.html",
+        gradient: "linear-gradient(155deg, #213629 0%, #3d5a46 48%, #151d17 100%)",
+        glow: "radial-gradient(circle at 50% 45%, rgba(61, 90, 70, 0.7), rgba(16, 20, 17, 0.96) 72%)",
+        icon: "✒"
+    },
+    {
         id: "new-mod",
         title: "Próximo",
         subtitle: "Añadir nuevo módulo",
