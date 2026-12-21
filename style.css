@@ -813,167 +813,193 @@ body.reads-body select:focus {
     border-color: var(--accent, #c85a32);
 }
 
-/* === Estilo Field Journal / Diario de Campo para Sección Libro (Compendio del Sol Verde) === */
-html[data-universe="canon"]:not([data-view="portal"]),
-html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) {
-    --fj-desk: #1e3529;
-    --fj-desk-deep: #14251c;
-    --fj-paper: #f3e9d2;
-    --fj-paper-light: #faf3e3;
-    --fj-paper-edge: #d8c7a3;
-    --fj-ink: #2f2419;
-    --fj-ink-soft: #63513d;
-    --fj-forest: #2c4a38;
-    --fj-gold: #b58d46;
-    --fj-rust: #a6573b;
-    --fj-blue: #4f6d7a;
-    --fj-olive: #6f7a44;
-    --fj-plum: #6f5268;
-    --fj-ochre: #b88a3b;
-    --bg-paper: #f3e9d2;
-    --surface: #faf3e3;
-    --surface-alt: #e8dac0;
-    --ink: #2f2419;
-    --muted: #63513d;
+/* === Estilo Compendio (Pergamino limpio en Claro / Noche cálida en Oscuro) === */
+html[data-universe="canon"]:not([data-view="portal"]) {
+    --bg-paper: #f5f0e6;
+    --bg-dot: rgba(47, 36, 25, 0.08);
+    --surface: #fdfaf3;
+    --surface-alt: #ebe3d3;
+    --ink: #2b241c;
+    --muted: #695e50;
     --accent: #a6573b;
-    --border: #d4c29e;
+    --accent-soft: rgba(166, 87, 59, 0.12);
+    --forest: #2e5a44;
+    --ochre: #b58d46;
+    --border: #d8cdb8;
+    --shadow-soft: 0 10px 28px rgba(43, 36, 28, 0.07);
+    --shadow-card: 0 4px 14px rgba(43, 36, 28, 0.06);
     color-scheme: light;
 }
 
-/* Fondo de escritorio verde bosque con viñeta oscura */
-html[data-universe="canon"]:not([data-view="portal"]) body,
-html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) body {
-    background-color: var(--fj-desk) !important;
-    background-image:
-        radial-gradient(ellipse at center, rgba(61, 102, 78, 0.35) 0%, rgba(16, 31, 23, 0.92) 100%) !important;
-    background-attachment: fixed !important;
-    color: var(--fj-ink) !important;
+html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) {
+    --bg-paper: #161412;
+    --bg-dot: rgba(234, 226, 211, 0.06);
+    --surface: #201d19;
+    --surface-alt: #2b2722;
+    --ink: #eae2d3;
+    --muted: #a69c8c;
+    --accent: #dc734e;
+    --accent-soft: rgba(220, 115, 78, 0.18);
+    --forest: #5ca680;
+    --ochre: #d4aa5a;
+    --border: #3a342c;
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
 }
 
-/* Navbar estilo lomo verde bosque con filo dorado */
-html[data-universe="canon"]:not([data-view="portal"]) .navbar,
-html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) .navbar {
-    background: rgba(24, 44, 33, 0.94) !important;
-    border-bottom: 3px solid var(--fj-gold) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+/* Fondo limpio y coherente con el tema activo */
+html[data-universe="canon"]:not([data-view="portal"]) body {
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(var(--bg-dot) 1.1px, transparent 1.1px);
+    background-size: 24px 24px;
+    color: var(--ink);
 }
+
+/* Navbar coherente en ambos modos */
+html[data-universe="canon"]:not([data-view="portal"]) .navbar {
+    background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
 html[data-universe="canon"]:not([data-view="portal"]) .brand,
-html[data-universe="canon"]:not([data-view="portal"]) .nav-links a,
-html[data-universe="canon"]:not([data-view="portal"]) .career-status {
-    color: #f3e9d2 !important;
+html[data-universe="canon"]:not([data-view="portal"]) .nav-links a {
+    color: var(--ink);
 }
 
-/* Contenedor principal #codex-dashboard como libro abierto de pergamino */
-html[data-universe="canon"]:not([data-view="portal"]) #codex-dashboard.portal-section,
-html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) #codex-dashboard.portal-section {
-    max-width: 1180px !important;
-    margin: 28px auto 48px !important;
-    padding: 42px 46px 38px !important;
-    background-color: var(--fj-paper) !important;
-    background-image:
-        linear-gradient(90deg, rgba(120, 92, 52, 0.08) 0%, transparent 4%, transparent 96%, rgba(120, 92, 52, 0.08) 100%),
-        radial-gradient(rgba(110, 82, 48, 0.07) 1px, transparent 0) !important;
-    background-size: 100% 100%, 20px 20px !important;
-    border: 10px solid #4a3525 !important;
-    outline: 2px solid var(--fj-gold) !important;
-    outline-offset: -14px !important;
-    border-radius: 18px !important;
-    box-shadow:
-        0 28px 64px rgba(0, 0, 0, 0.52),
-        inset 0 0 60px rgba(138, 106, 62, 0.22) !important;
-    color: var(--fj-ink) !important;
+/* Contenedor principal del Compendio sin marco marrón pesado */
+html[data-universe="canon"]:not([data-view="portal"]) #codex-dashboard.portal-section {
+    max-width: 1180px;
+    margin: 24px auto 48px;
+    padding: 38px 42px 34px;
+    background-color: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    color: var(--ink);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-header {
-    border-bottom: 2px solid rgba(138, 106, 62, 0.35);
-    padding-bottom: 22px;
-    margin-bottom: 30px;
-}
-
-html[data-universe="canon"]:not([data-view="portal"]) .text-back-btn {
-    color: var(--fj-forest) !important;
-    font-weight: 700;
-}
-
-html[data-universe="canon"]:not([data-view="portal"]) .section-overline {
-    color: var(--fj-rust) !important;
+    border-bottom: 1.5px dashed var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) #dashboard-title,
 html[data-universe="canon"]:not([data-view="portal"]) .portal-header h1 {
-    font-family: 'Fraunces', Georgia, serif !important;
-    color: var(--fj-forest) !important;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--ink);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) #dashboard-subtitle,
 html[data-universe="canon"]:not([data-view="portal"]) .portal-header p {
-    color: var(--fj-ink-soft) !important;
+    color: var(--muted);
 }
 
-/* Tarjetas estilo pestañas de diario de campo (Field Journal) */
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card,
-html[data-universe="canon"][data-theme="dark"]:not([data-view="portal"]) .portal-card {
-    background: var(--fj-paper-light) !important;
-    border: 1.5px solid var(--fj-paper-edge) !important;
-    border-left: 8px solid var(--fj-forest) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 12px rgba(47, 36, 25, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.65) !important;
-    color: var(--fj-ink) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+/* Tarjetas de sección en el Compendio */
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--forest);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
 }
 
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+1) { border-left-color: var(--fj-rust) !important; }
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+2) { border-left-color: var(--fj-blue) !important; }
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+3) { border-left-color: var(--fj-olive) !important; }
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+4) { border-left-color: var(--fj-plum) !important; }
-html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+5) { border-left-color: var(--fj-ochre) !important; }
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+1) { border-left-color: var(--accent); }
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+2) { border-left-color: #4f6d7a; }
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+3) { border-left-color: var(--forest); }
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+4) { border-left-color: #7c5c75; }
+html[data-universe="canon"]:not([data-view="portal"]) .portal-card:nth-child(5n+5) { border-left-color: var(--ochre); }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-card:hover {
-    transform: translateY(-3px) !important;
-    background: #fffaf0 !important;
-    box-shadow: 0 10px 22px rgba(47, 36, 25, 0.16) !important;
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--surface);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-card-text h3 {
-    font-family: 'Fraunces', Georgia, serif !important;
-    color: var(--fj-ink) !important;
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--ink);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-card-text p {
-    color: var(--fj-ink-soft) !important;
+    color: var(--muted);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-icon {
-    background: #ebdfc4 !important;
-    border: 1px solid var(--fj-paper-edge) !important;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
 }
 
 html[data-universe="canon"]:not([data-view="portal"]) .portal-count {
-    background: var(--fj-forest) !important;
-    color: #faf3e3 !important;
+    background: var(--surface-alt);
+    color: var(--ink);
 }
 
-html[data-universe="canon"]:not([data-view="portal"]) .portal-footer-actions {
-    border-top: 2px dashed rgba(138, 106, 62, 0.4) !important;
+/* =========================================
+   CORRECCIÓN DEL EDITOR (admin.html) EN AMBOS MODOS
+========================================= */
+.admin-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
 }
 
-html[data-universe="canon"]:not([data-view="portal"]) .portal-footer-actions .secondary-button {
-    background: var(--fj-paper-light) !important;
-    border-color: var(--fj-forest) !important;
-    color: var(--fj-forest) !important;
+.admin-card input,
+.admin-card select,
+.admin-card textarea,
+.calendar-builder-grid select,
+.calendar-builder-grid input {
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
 }
 
-html[data-universe="canon"]:not([data-view="portal"]) .portal-footer-actions .primary-button {
-    background: var(--fj-rust) !important;
-    border-color: var(--fj-rust) !important;
-    color: #ffffff !important;
+.admin-card input:focus,
+.admin-card select:focus,
+.admin-card textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.admin-card label,
+.admin-card h3,
+.admin-card h4 {
+    color: var(--ink);
+}
+
+.admin-list-item {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    color: var(--ink);
+}
+
+.admin-gallery-thumb {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .admin-card input,
+[data-theme="dark"] .admin-card select,
+[data-theme="dark"] .admin-card textarea,
+[data-theme="dark"] .admin-header-select {
+    background-color: #161412;
+    color: #eae2d3;
+    border-color: #3a342c;
+}
+
+[data-theme="dark"] .admin-card select option,
+[data-theme="dark"] .admin-header-select option {
+    background-color: #201d19;
+    color: #eae2d3;
 }
 
 @media (max-width: 720px) {
     html[data-universe="canon"]:not([data-view="portal"]) #codex-dashboard.portal-section {
-        margin: 14px 10px 28px !important;
-        padding: 24px 18px !important;
-        border-width: 6px !important;
+        margin: 14px 10px 28px;
+        padding: 24px 18px;
     }
 }
