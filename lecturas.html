@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturas | Folio</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1e252d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Folio">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300;1,400&family=Source+Sans+3:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules/reads/reads.css?v=18">
+    <script src="core/theme.js?v=18"></script>
+</head>
+<body class="reads-massively-body">
+
+    <div class="massively-wrapper">
+        <!-- HERO ATMOSFÉRICO -->
+        <header class="massively-hero">
+            <div class="massively-hero-inner">
+                <h1>MIS<br>LECTURAS</h1>
+                <p>Un archivo editorial de los libros que he leído,<br>año tras año, con notas y reflexiones personales.</p>
+                <a href="#reads-main" class="massively-down-btn" aria-label="Ir a la biblioteca">↓</a>
+            </div>
+        </header>
+
+        <!-- BARRA OSCURA SUPERIOR DEL CONTENIDO -->
+        <nav class="massively-nav">
+            <ul class="massively-nav-links">
+                <li class="active"><a href="#reads-main">BIBLIOTECA</a></li>
+                <li><button type="button" id="reads-new-btn">+ AÑADIR LECTURA</button></li>
+                <li><a href="index.html">← MENÚ FOLIO</a></li>
+            </ul>
+            <div class="massively-nav-right">
+                <div id="cloud-sync-widget" class="cloud-sync-widget"></div>
+            </div>
+        </nav>
+
+        <!-- HOJA EDITORIAL BLANCA -->
+        <main id="reads-main" class="massively-main">
+            <div class="massively-toolbar">
+                <div class="players-actions">
+                    <button id="reads-new-main" class="massively-btn-primary" type="button">+ Añadir lectura</button>
+                    <button id="reads-export" class="massively-btn-outline" type="button">⇩ Exportar (.json)</button>
+                </div>
+                <div class="roster-filters">
+                    <input type="search" id="reads-search" class="massively-input" placeholder="Buscar título o autor...">
+                    <select id="reads-year" class="massively-input" aria-label="Filtrar por año">
+                        <option value="ALL">Todos los años</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="reads-summary" class="reads-summary"></div>
+            <div id="reads-list"></div>
+        </main>
+
+        <footer class="massively-footer">
+            <span>FOLIO · BIBLIOTECA PERSONAL</span>
+            <a href="index.html">Volver al menú principal</a>
+        </footer>
+    </div>
+
+    <!-- VISTA EN GRANDE DEL LIBRO -->
+    <div id="reads-detail-modal" class="modal-backdrop" aria-hidden="true">
+        <div class="read-detail-card" role="dialog" aria-modal="true" aria-labelledby="rd-title">
+            <button type="button" id="rd-close" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+            <div id="rd-cover" class="rd-cover-wrap"></div>
+            <div class="rd-info">
+                <span id="rd-year" class="rd-year"></span>
+                <h2 id="rd-title" class="rd-title"></h2>
+                <p id="rd-author" class="rd-author"></p>
+                <div id="rd-rating" class="rd-rating"></div>
+                <p id="rd-note" class="rd-note"></p>
+                <div class="rd-actions">
+                    <button type="button" id="rd-edit-btn" class="massively-btn-primary">✎ Editar lectura</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div id="reads-modal" class="modal-backdrop" aria-hidden="true">
+        <div class="admin-card" style="max-width: 520px; width: 100%; margin: 0; position: relative; max-height: 92vh; overflow-y: auto;">
+            <button type="button" id="reads-close" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+            <h3 id="reads-modal-title">Añadir lectura</h3>
+            <form id="reads-form">
+                <input type="hidden" name="id">
+                <div class="form-grid-single">
+                    <label>Título
+                        <input type="text" name="title" required placeholder="Ej. El nombre del viento">
+                    </label>
+                    <label>Autor
+                        <input type="text" name="author" placeholder="Ej. Patrick Rothfuss">
+                    </label>
+                    <label>Año en que lo leíste
+                        <input type="number" name="year" min="1900" max="2100" required>
+                    </label>
+                    <label>Nota (0 a 10)
+                        <input type="number" name="rating" min="0" max="10" step="0.5" placeholder="Ej. 8.5">
+                    </label>
+                    <label>Portada (enlace de imagen, p. ej. Imgur)
+                        <input type="url" name="cover" placeholder="https://i.imgur.com/...">
+                    </label>
+                    <label>Comentario breve
+                        <textarea name="note" rows="3" placeholder="Qué te pareció, una cita, una impresión…"></textarea>
+                    </label>
+                </div>
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-button">Guardar</button>
+                    <button type="button" id="reads-cancel" class="secondary-button">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="save-message" class="save-message" role="status" aria-live="polite"></div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/registry.js?v=18"></script>
+    <script src="core/utils.js?v=18"></script>
+    <script src="core/sync.js?v=18"></script>
+    <script src="modules/reads/reads.js?v=18"></script>
+    <script src="boot.js?v=18"></script>
+    <script src="core/global-search.js?v=18"></script>
+</body>
+</html>

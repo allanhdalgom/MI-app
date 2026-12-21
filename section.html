@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sección | World Codex</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#2e5a44">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="World Codex">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="core/theme.js?v=11"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="navbar">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>WORLD CODEX</span>
+            </a>
+
+            <nav class="nav-links" id="dynamic-section-nav">
+                <div id="cloud-sync-widget" class="cloud-sync-widget"></div>
+                <a href="index.html">← Menú</a>
+                <!-- Los enlaces a tus secciones se generan dinámicamente aquí -->
+                <button type="button" id="section-new-btn" class="nav-new-btn">+ Crear aquí</button>
+                <a href="lecturas.html" class="nav-admin-link">📖 Lecturas</a>
+                <a href="admin.html" class="nav-admin-link">Editor ↗</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="players-section">
+                <div class="section-heading">
+                    <span class="section-overline" id="section-overline">Apartado del cuaderno</span>
+                    <h1 id="section-title" class="section-page-title">Sección</h1>
+                    <p id="section-subtitle">Organiza tus entradas en grupos personalizados o ábrelas para leer su crónica.</p>
+                </div>
+
+                <div class="roster-toolbar">
+                    <div class="players-actions">
+                        <button id="section-create-main-btn" class="primary-button" type="button">+ Nueva ficha en esta sección</button>
+                        <button id="toggle-group-view-btn" class="secondary-button" type="button">🗂 Vista: Agrupada por grupos</button>
+                    </div>
+
+                    <div class="roster-filters">
+                        <input type="search" id="section-search-input" class="roster-search-input" placeholder="Buscar por nombre, esencia, lugar o grupo...">
+                        <select id="section-group-filter" class="roster-filter-select" aria-label="Filtrar por grupo">
+                            <option value="ALL">Todos los grupos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="section-entries-container"></div>
+
+                <!-- COMPARATIVA -->
+                <div class="comparison-panel" id="comparison-panel" style="display: none;">
+                    <div class="comparison-header">
+                        <div>
+                            <span class="section-overline">Contraste creativo</span>
+                            <h3>Comparar cara a cara</h3>
+                        </div>
+                        <div class="comparison-selectors">
+                            <select id="compare-entry-a" class="admin-header-select" aria-label="Entrada A"></select>
+                            <span class="vs-badge">vs</span>
+                            <select id="compare-entry-b" class="admin-header-select" aria-label="Entrada B"></select>
+                        </div>
+                    </div>
+                    <div id="comparison-results" class="comparison-results"></div>
+                </div>
+            </section>
+        </main>
+
+        <div id="save-message" class="save-message" role="status" aria-live="polite"></div>
+
+        <footer class="footer">
+            <div class="footer-brand">WORLD CODEX</div>
+            <p><a href="index.html" style="text-decoration: underline;">Volver al menú principal</a></p>
+            <span class="footer-symbol">✦</span>
+        </footer>
+
+    </div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/registry.js?v=11"></script>
+    <script src="core/utils.js?v=11"></script>
+    <script src="modules/compendium/data.js?v=11"></script>
+    <script src="core/sync.js?v=11"></script>
+    <script src="modules/compendium/wiki.js?v=11"></script>
+    <script src="modules/compendium/graphics.js?v=11"></script>
+    <script src="modules/compendium/portal.js?v=11"></script>
+    <script src="modules/compendium/section.js?v=11"></script>
+    <script src="modules/compendium/entry.js?v=11"></script>
+    <script src="modules/compendium/admin.js?v=11"></script>
+    <script src="modules/compendium/index.js?v=11"></script>
+    <script src="boot.js?v=11"></script>
+</body>
+</html>

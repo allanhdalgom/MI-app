@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de sincronización</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:20px auto;padding:0 14px}
+h2{margin-top:1.4em}pre{background:#8881;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+.ok{color:#1a7f37}.bad{color:#cf222e}</style></head><body>
+<h1>Diagnóstico de sincronización</h1>
+<h2>1. Este dispositivo</h2><pre id="local">…</pre>
+<h2>1b. Archivos de la app publicados</h2><pre id="files">Comprobando…</pre>
+<h2>2. Lo que hay en Drive</h2><pre id="remote">Consultando…</pre>
+<h2>3. Subir el compendio de este dispositivo a Drive</h2>
+<p>Sube TODAS las fichas y secciones del compendio del libro de <b>este</b> dispositivo a Drive, pisando las versiones que haya allí. Úsalo solo en el dispositivo con los datos buenos, y solo cuando el script diga NUEVO ✓.</p>
+<button id="up" style="padding:10px 14px;font:inherit">⇧ Subir este dispositivo a Drive</button> <pre id="upout"></pre>
+<script src="apps-script-config.js"></script>
+<script>
+const out = (id, html) => document.getElementById(id).innerHTML = html;
+const load = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+const names = d => d && d.sections ? (d.sections.map(s => s.name).join(", ") || "(ninguna)") : "—";
+
+const c = load("worldCodexData"), f = load("worldCodexData_free"), rd = load("worldCodex_reads");
+const stTxt = k => { const s = load(k); return s ? `revisión ${s.since}, ${Object.keys(s.recs).length} registros, ${s.bootstrapped ? "inicializada" : "sin inicializar"}` : "aún no ha corrido"; };
+out("local",
+ `Dirección: ${location.href}\n` +
+ `Universo activo: ${localStorage.getItem("worldCodex_active_universe") || "canon (por defecto)"}\n\n` +
+ `COMPENDIO DEL LIBRO\n  fichas: ${c && c.entries ? c.entries.length : 0} · secciones: ${names(c)}\n  sincronización: ${stTxt("worldCodex_syncstate")}\n\n` +
+ `HISTORIAS LIBRES\n  fichas: ${f && f.entries ? f.entries.length : 0} · secciones: ${names(f)}\n  sincronización: ${stTxt("worldCodex_syncstate_free")}\n\n` +
+ `LECTURAS\n  libros: ${rd && rd.books ? rd.books.length : 0}\n  sincronización: ${stTxt("worldCodex_syncstate_reads")}`);
+
+(async () => {
+  try {
+    const t = await (await fetch("core/sync.js", { cache: "no-store" })).text();
+    const i = await (await fetch("index.html", { cache: "no-store" })).text();
+    const okJs = t.includes("syncId"), okHtml = i.includes("boot.js?v=11");
+    out("files", `core/sync.js en GitHub: ${okJs ? '<span class="ok">NUEVO ✓</span>' : '<span class="bad">VIEJO ✗ (sube core/sync.js otra vez)</span>'}\n` +
+      `index.html en GitHub: ${okHtml ? '<span class="ok">NUEVO ✓</span>' : '<span class="bad">VIEJO ✗ (sube index.html otra vez)</span>'}\n` +
+      `Último intento de sincronizar en este dispositivo:\n  ${localStorage.getItem("worldCodex_syncLog") || "(ninguno todavía)"}`);
+  } catch (e) { out("files", '<span class="bad">No se pudo comprobar: ' + e.message + '</span>'); }
+})();
+
+(async () => {
+  const url = (window.APPS_SCRIPT_SYNC_URL || "").trim();
+  if (!url) return out("remote", '<span class="bad">No hay URL en apps-script-config.js</span>');
+  try {
+    const r = await fetch(url + "?since=0", { cache: "no-store" });
+    const text = await r.text();
+    let j; try { j = JSON.parse(text); } catch { return out("remote", `<span class="bad">HTTP ${r.status}: la respuesta no es JSON (probablemente pide iniciar sesión o la implementación no es pública).</span>\n\n` + text.slice(0, 300).replace(/</g, "&lt;")); }
+    if (!j.ok) return out("remote", `<span class="bad">El script respondió error: ${j.error}</span>`);
+    const recs = j.records || [];
+    const n = p => recs.filter(x => x.key.startsWith(p)).length;
+    const head = j.serverVersion === 3 ? '<span class="ok">Código del script: NUEVO (v3) ✓</span>' : '<span class="bad">Código del script: VIEJO ✗ (no se publicó la versión nueva)</span>';
+    out("remote", `${head}\n<span class="ok">Conexión correcta.</span>\n  revisión: ${j.rev}\n  Compendio: ${n("entry:")} fichas, ${n("section:")} secciones\n  Libres: ${n("free-entry:")} fichas, ${n("free-section:")} secciones\n  Lecturas: ${n("book:")} libros`);
+  } catch (e) {
+    out("remote", `<span class="bad">No se pudo conectar: ${e.message}</span>\nSuele ser: acceso no puesto en «Cualquier usuario», URL mal copiada, o sin internet.`);
+  }
+})();
+
+document.getElementById("up").onclick = async () => {
+  const d = load("worldCodexData");
+  if (!d || !confirm(`Se subirán ${d.entries.length} fichas y ${d.sections.length} secciones de este dispositivo, pisando las de Drive. ¿Continuar?`)) return;
+  try {
+    const changes = [
+      ...d.sections.map(s => ({ key: "section:" + s.id, baseRev: 0, data: s })),
+      ...d.entries.map(e => ({ key: "entry:" + e.id, baseRev: 0, data: e }))
+    ];
+    const r = await fetch(window.APPS_SCRIPT_SYNC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ since: 0, force: true, changes }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    localStorage.removeItem("worldCodex_syncstate"); // este dispositivo se re-inicializa en la próxima sincronización
+    document.getElementById("upout").innerHTML = `<span class="ok">Subidos ${j.accepted.length} registros. Recarga esta página para verificar.</span>`;
+  } catch (e) { document.getElementById("upout").innerHTML = '<span class="bad">Error: ' + e.message + '</span>'; }
+};
+</script></body></html>

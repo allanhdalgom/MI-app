@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folio | Archivo Personal</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#10161a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Folio">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="core/coverflow.css?v=14">
+    <script src="core/theme.js?v=14"></script>
+</head>
+<body>
+    <div id="folio-ambient-bg" class="folio-ambient-bg" aria-hidden="true"></div>
+
+    <div class="app-container">
+
+        <header class="navbar">
+            <a href="index.html?switch=portal" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>FOLIO</span>
+            </a>
+
+            <nav class="nav-links">
+                <div id="cloud-sync-widget" class="cloud-sync-widget"></div>
+                <button type="button" id="switch-universe-nav-btn" class="nav-switch-btn" style="display: none;">← Menú</button>
+                <button type="button" id="global-new-entry-btn" class="nav-new-btn">+ Nueva entrada</button>
+                <button type="button" onclick="window.openFolioGlobalSearch && window.openFolioGlobalSearch()" class="nav-admin-link" title="Buscador global (Ctrl+K)">🔍 Buscar</button>
+                <a href="admin.html" class="nav-admin-link">Editor ↗</a>
+            </nav>
+
+            <div class="career-status">
+                <span class="status-dot"></span>
+                Archivo Personal
+            </div>
+        </header>
+
+        <main>
+            <!-- MENÚ PRINCIPAL ESTILO ÁLBUMES / COVERFLOW -->
+            <section id="welcome-gateway" class="folio-portal-wrapper">
+                <div class="folio-greeting">
+                    <span class="folio-overline">Folio · Espacio Personal</span>
+                    <h1 id="folio-greeting-title">Hola, Allan</h1>
+                    <p>Elige un módulo para continuar donde lo dejaste o añade nuevos con el tiempo.</p>
+                </div>
+
+                <div id="coverflow-stage" class="coverflow-stage" aria-label="Selector de módulos"></div>
+
+                <div class="coverflow-controls">
+                    <button type="button" id="cf-prev-btn" class="cf-nav-btn" aria-label="Módulo anterior">‹</button>
+                    <button type="button" id="cf-enter-btn" class="cf-enter-btn">Abrir módulo →</button>
+                    <button type="button" id="cf-edit-btn" class="cf-edit-btn" title="Editar nombre, subtítulo o ícono">✎ Editar</button>
+                    <button type="button" id="cf-next-btn" class="cf-nav-btn" aria-label="Siguiente módulo">›</button>
+                </div>
+
+                <div class="cf-hint">Usa las flechas, desliza o haz clic en cualquier tarjeta</div>
+            </section>
+
+            <!-- PORTAL DEL CUADERNO ELEGIDO -->
+            <section id="codex-dashboard" class="portal-section portal-standalone" style="display: none;">
+                <div class="portal-header">
+                    <div class="portal-breadcrumb">
+                        <button type="button" id="back-to-gateway-btn" class="text-back-btn">← Volver al menú principal</button>
+                    </div>
+                    <span class="section-overline" id="dashboard-overline">Tu mesa de creación</span>
+                    <h1 id="dashboard-title">¿Qué rincón de tu mundo vas a explorar hoy?</h1>
+                    <p id="dashboard-subtitle">Crea las secciones que necesites (Lore, Personajes, Ciudades, Sistemas...) o entra al archivo completo.</p>
+                </div>
+
+                <div class="portal-grid" id="dynamic-sections-grid"></div>
+
+                <div class="portal-footer-actions">
+                    <button type="button" id="open-new-section-modal-btn" class="primary-button">+ Crear nueva sección</button>
+                    <button type="button" id="portal-demo-btn" class="secondary-button">✦ Cargar mi universo base (Bran, Ilabid, Primigenios...)</button>
+                    <a href="admin.html?tab=backup" class="secondary-button">⇅ Respaldo / Importar (.JSON)</a>
+                </div>
+            </section>
+        </main>
+
+        <!-- MODAL PARA EDITAR NOMBRE / DATOS DE UN MÓDULO -->
+        <div id="edit-module-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="admin-card" style="max-width: 480px; width: 100%; margin: 0; position: relative;">
+                <button type="button" id="close-edit-module-modal" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+                <h3>Editar módulo</h3>
+                <p class="form-description">Personaliza cómo se ve esta tarjeta en tu menú principal.</p>
+                <form id="edit-module-form">
+                    <div class="form-grid-single">
+                        <label>Nombre del módulo
+                            <input type="text" id="mod-edit-title" required maxlength="30">
+                        </label>
+                        <label>Subtítulo breve
+                            <input type="text" id="mod-edit-subtitle" maxlength="50">
+                        </label>
+                        <label>Etiqueta superior
+                            <input type="text" id="mod-edit-badge" maxlength="20">
+                        </label>
+                        <label>Ícono / Emoji
+                            <input type="text" id="mod-edit-icon" maxlength="6">
+                        </label>
+                        <label>Paleta de color
+                            <div id="mod-edit-palettes" class="folio-palette-grid"></div>
+                        </label>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-button">Guardar cambios</button>
+                        <button type="button" id="cancel-edit-module-modal" class="secondary-button">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL PARA CREAR / EDITAR SECCIÓN -->
+        <div id="section-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="admin-card" style="max-width: 520px; width: 100%; margin: 0; position: relative;">
+                <button type="button" id="close-section-modal-btn" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+                <h3 id="section-modal-title">Crear nueva sección</h3>
+                <p class="form-description">Define cómo quieres organizar este apartado en tu cuaderno.</p>
+                <form id="custom-section-form">
+                    <input type="hidden" id="sec-edit-id">
+                    <div class="form-grid-single">
+                        <label>
+                            Nombre de la sección
+                            <input type="text" id="sec-name-input" placeholder="Ej. Personajes, Ciudades, Lore, Bestiario..." required>
+                        </label>
+                        <label>
+                            Ícono / Emoji
+                            <input type="text" id="sec-icon-input" value="📁" maxlength="6" placeholder="Ej. ✒️, 🏛️, 📜, ☀️, ⚔️">
+                        </label>
+                        <label>
+                            Descripción breve
+                            <input type="text" id="sec-desc-input" placeholder="Ej. Protagonistas, viajeros y figuras clave.">
+                        </label>
+                        <label>
+                            Color del borde
+                            <input type="color" id="sec-color-input" value="#2e5a44" style="height: 44px; padding: 4px; cursor: pointer;">
+                        </label>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-button">Guardar sección</button>
+                        <button type="button" id="cancel-section-modal-btn" class="secondary-button">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL INFORMATIVO: CÓMO AÑADIR NUEVOS MÓDULOS -->
+        <div id="new-module-info-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="admin-card" style="max-width: 520px; width: 100%; margin: 0; position: relative;">
+                <button type="button" id="close-new-module-info" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+                <h3>Añadir un nuevo módulo a Folio</h3>
+                <p class="form-description">Tu app mantiene la arquitectura modular original. Para agregar un módulo nuevo (ej. Notas, Películas, Finanzas, Ejercicios):</p>
+                <ol style="padding-left: 20px; line-height: 1.7; font-size: 14px; color: var(--ink);">
+                    <li>Crea su carpeta en <code>modules/mi-modulo/</code> y regístralo con <code>registerModule({...})</code>.</li>
+                    <li>Añade una entrada en <code>core/modules-menu.js</code> dentro de <code>PERSONAL_MODULES</code>.</li>
+                    <li>Incluye su página HTML en <code>APP_SHELL</code> dentro de <code>sw.js</code> si quieres acceso sin conexión.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="save-message" class="save-message" role="status" aria-live="polite"></div>
+
+        <footer class="footer">
+            <div class="footer-brand">FOLIO</div>
+            <p>Archivo personal modular de Allan.</p>
+            <span class="footer-symbol">✦</span>
+        </footer>
+
+    </div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/registry.js?v=14"></script>
+    <script src="core/utils.js?v=14"></script>
+    <script src="core/modules-menu.js?v=14"></script>
+    <script src="core/global-search.js?v=14"></script>
+    <script src="core/coverflow.js?v=14"></script>
+    <script src="modules/compendium/data.js?v=14"></script>
+    <script src="core/sync.js?v=14"></script>
+    <script src="modules/compendium/wiki.js?v=14"></script>
+    <script src="modules/compendium/graphics.js?v=14"></script>
+    <script src="modules/compendium/portal.js?v=14"></script>
+    <script src="modules/compendium/section.js?v=14"></script>
+    <script src="modules/compendium/entry.js?v=14"></script>
+    <script src="modules/compendium/admin.js?v=14"></script>
+    <script src="modules/compendium/index.js?v=14"></script>
+    <script src="boot.js?v=14"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const gateway = document.getElementById("welcome-gateway");
+            const dashboard = document.getElementById("codex-dashboard");
+            const ambient = document.getElementById("folio-ambient-bg");
+            const switchNavBtn = document.getElementById("switch-universe-nav-btn");
+            const globalNewBtn = document.getElementById("global-new-entry-btn");
+
+            function openDashboard(universe) {
+                document.documentElement.setAttribute("data-view", "dashboard");
+                localStorage.setItem("worldCodex_active_universe", universe);
+                document.documentElement.setAttribute("data-universe", universe);
+
+                if (universe === "free") {
+                    document.getElementById("dashboard-overline").textContent = "Espacio independiente · Fuera de tu libro";
+                    document.getElementById("dashboard-title").textContent = "Historias, personajes y lugares libres";
+                    document.getElementById("dashboard-subtitle").textContent = "Crea tus propias secciones y agrega lo que decidas explorar aparte de tu novela.";
+                }
+
+                gateway.style.display = "none";
+                if (ambient) ambient.style.display = "none";
+                dashboard.style.display = "block";
+                if (switchNavBtn) switchNavBtn.style.display = "inline-flex";
+                if (globalNewBtn) globalNewBtn.style.display = "inline-flex";
+            }
+
+            const directUniverse = params.get("universe");
+            if ((directUniverse === "canon" || directUniverse === "free") && params.get("switch") !== "portal") {
+                openDashboard(directUniverse);
+            } else {
+                document.documentElement.setAttribute("data-view", "portal");
+                gateway.style.display = "flex";
+                if (ambient) ambient.style.display = "block";
+                dashboard.style.display = "none";
+                if (globalNewBtn) globalNewBtn.style.display = "none";
+            }
+
+            const backToGateway = () => {
+                window.location.href = "index.html?switch=portal";
+            };
+            document.getElementById("back-to-gateway-btn").addEventListener("click", backToGateway);
+            if (switchNavBtn) switchNavBtn.addEventListener("click", backToGateway);
+        });
+    </script>
+</body>
+</html>

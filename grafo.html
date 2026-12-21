@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafo de Conexiones | Folio</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#10161a">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="core/theme.js?v=18"></script>
+    <style>
+        body.graph-body {
+            background: var(--bg-color, #f4f1ea);
+            color: var(--text-color, #1e2420);
+            min-height: 100vh;
+            position: relative;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        [data-theme="dark"] body.graph-body {
+            background:
+                radial-gradient(ellipse at 18% 22%, rgba(88, 28, 135, 0.28) 0%, transparent 48%),
+                radial-gradient(ellipse at 82% 74%, rgba(14, 116, 144, 0.22) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 50%, #0d1228 0%, #050712 65%, #020308 100%);
+            color: #eef2ff;
+        }
+        .graph-toolbar {
+            max-width: 1120px; margin: 18px auto 10px; padding: 0 20px;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .graph-stage { max-width: 1120px; margin: 0 auto 14px; padding: 0 20px; position: relative; }
+        #folio-graph-svg {
+            width: 100%; height: 66vh; min-height: 440px;
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, rgba(30, 36, 32, 0.14));
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            display: block;
+            touch-action: none;
+            cursor: move;
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        [data-theme="dark"] #folio-graph-svg {
+            background:
+                radial-gradient(circle at 28% 32%, rgba(124, 58, 237, 0.18), transparent 52%),
+                radial-gradient(circle at 74% 66%, rgba(6, 182, 212, 0.14), transparent 48%),
+                radial-gradient(circle at 50% 45%, rgba(15, 23, 48, 0.96), rgba(6, 9, 20, 0.99) 78%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(56, 189, 248, 0.06);
+        }
+        .graph-legend { font-size: 12.5px; opacity: 0.92; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .graph-types-bar {
+            max-width: 1120px; margin: 0 auto 32px; padding: 0 20px;
+            display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; opacity: 0.8;
+        }
+        .graph-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+        .graph-btn {
+            padding: 6px 12px; border-radius: 8px;
+            background: rgba(82, 163, 117, 0.15); color: #1f5c3a;
+            border: 1px solid rgba(82, 163, 117, 0.45);
+            cursor: pointer; font-weight: 600; font-size: 12.5px;
+        }
+        .graph-btn:hover { background: rgba(82, 163, 117, 0.26); }
+        [data-theme="dark"] .graph-btn {
+            background: rgba(82, 163, 117, 0.2); color: #d6f5e3;
+            border-color: rgba(82, 163, 117, 0.5);
+        }
+        [data-theme="dark"] .graph-btn:hover { background: rgba(82, 163, 117, 0.35); }
+        .graph-btn-sec {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.16);
+            color: var(--text-color, #1e2420);
+        }
+        [data-theme="dark"] .graph-btn-sec {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            color: #f1f3f0;
+        }
+    </style>
+</head>
+<body class="graph-body">
+    <div class="app-container">
+        <header class="navbar">
+            <a href="index.html?switch=portal" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>FOLIO</span>
+            </a>
+            <nav class="nav-links">
+                <button type="button" onclick="window.openFolioGlobalSearch && window.openFolioGlobalSearch()" class="nav-admin-link" title="Buscador global (Ctrl+K)">🔍 Buscar</button>
+                <a href="index.html?switch=portal" class="nav-admin-link">← Menú</a>
+                <a href="juegos.html" class="nav-admin-link">🎮 Juegos</a>
+            </nav>
+            <div class="career-status">
+                <span class="status-dot"></span>
+                Grafo
+            </div>
+        </header>
+
+        <div class="graph-toolbar">
+            <div>
+                <h1 style="font-family:'Fraunces',serif;margin:0;font-size:28px;">Mapa de Conexiones</h1>
+                <p id="graph-sync-status" style="margin:4px 0 0;opacity:0.75;font-size:13px;">Arrastra los nodos o usa el scroll para zoom. Clic para abrir la ficha.</p>
+            </div>
+            <div class="graph-legend">
+                <button type="button" id="graph-sync-btn" class="graph-btn">☁ Sincronizar Drive</button>
+                <button type="button" id="graph-reset-btn" class="graph-btn graph-btn-sec">⌖ Centrar vista</button>
+                <select id="graph-filter" class="folio-select">
+                    <option value="ALL">Todo</option>
+                    <option value="canon">Solo Compendio</option>
+                    <option value="free">Solo Ideas Libres</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="graph-stage">
+            <svg id="folio-graph-svg" viewBox="0 0 960 560" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="graph-types-bar">
+            <span><span class="graph-dot" style="background:#4ea8de;"></span>Personaje</span>
+            <span><span class="graph-dot" style="background:#e09f3e;"></span>Ciudad</span>
+            <span><span class="graph-dot" style="background:#52a375;"></span>Facción</span>
+            <span><span class="graph-dot" style="background:#2ec4b6;"></span>Primigenio</span>
+            <span><span class="graph-dot" style="background:#b5838d;"></span>Culturas</span>
+            <span><span class="graph-dot" style="background:#c85a32;"></span>Lore</span>
+            <span><span class="graph-dot" style="background:#9d4edd;"></span>Relato</span>
+        </div>
+    </div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/global-search.js?v=18"></script>
+    <script src="modules/graph/graph.js?v=18"></script>
+</body>
+</html>

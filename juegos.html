@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos | Folio</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#10161a">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modules/games/games.css?v=18">
+    <script src="core/theme.js?v=18"></script>
+</head>
+<body class="games-body">
+    <div class="app-container">
+        <header class="navbar">
+            <a href="index.html?switch=portal" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>FOLIO</span>
+            </a>
+            <nav class="nav-links">
+                <button type="button" onclick="window.openFolioGlobalSearch && window.openFolioGlobalSearch()" class="nav-admin-link" title="Buscador global (Ctrl+K)">🔍 Buscar</button>
+                <a href="index.html?switch=portal" class="nav-admin-link">← Menú</a>
+                <a href="grafo.html" class="nav-admin-link">◎ Grafo</a>
+                <div id="cloud-sync-widget" class="cloud-sync-widget"></div>
+            </nav>
+            <div class="career-status">
+                <span class="status-dot"></span>
+                Videojuegos
+            </div>
+        </header>
+
+        <main class="games-main">
+            <section class="games-hero">
+                <span class="section-overline">Archivo personal · Ocio</span>
+                <h1>Mis Videojuegos</h1>
+                <p>Arrastra las tarjetas para reordenarlas, haz clic para verlas en grande y sincronízalas con Drive.</p>
+            </section>
+
+            <section class="games-stats" id="games-stats"></section>
+
+            <section class="games-toolbar">
+                <button type="button" id="games-new-btn" class="primary-button">+ Añadir juego</button>
+                <div class="games-filters">
+                    <input type="search" id="games-search" placeholder="Buscar título, plataforma o año...">
+                    <select id="games-year-filter" aria-label="Filtrar por año">
+                        <option value="ALL">Todos los años</option>
+                    </select>
+                    <select id="games-status-filter" aria-label="Filtrar por estado">
+                        <option value="ALL">Todos los estados</option>
+                        <option value="Jugando">Jugando</option>
+                        <option value="Completado">Completado</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Abandonado">Abandonado</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="games-showcase" class="games-showcase" aria-live="polite"></section>
+            <section id="games-grid" class="games-grid games-ps-row"></section>
+        </main>
+
+        <!-- Modal Vista en Grande -->
+        <div id="game-detail-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="game-detail-card" role="dialog" aria-modal="true" aria-labelledby="gd-title">
+                <button type="button" id="gd-close" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+                <div id="gd-cover" class="gd-cover-wrap"></div>
+                <div class="gd-info">
+                    <div class="gd-top-row">
+                        <span id="gd-status" class="game-status-badge"></span>
+                        <span id="gd-rating" class="gd-rating"></span>
+                    </div>
+                    <h2 id="gd-title" class="gd-title"></h2>
+                    <div id="gd-platform" class="gd-platform"></div>
+                    <p id="gd-notes" class="gd-notes"></p>
+                    <div class="gd-actions">
+                        <button type="button" id="gd-edit-btn" class="primary-button">✎ Editar videojuego</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Añadir / Editar juego -->
+        <div id="game-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="admin-card" style="max-width: 500px; width: 100%; margin: 0; position: relative; max-height: 92vh; overflow-y: auto;">
+                <button type="button" id="close-game-modal" class="modal-close-btn lightbox-close" aria-label="Cerrar">✕</button>
+                <h3 id="game-modal-title">Añadir videojuego</h3>
+                <form id="game-form">
+                    <input type="hidden" id="game-id-input">
+                    <div class="form-grid-single">
+                        <label>Título
+                            <input type="text" id="game-title-input" required placeholder="Ej. Elden Ring, Hollow Knight...">
+                        </label>
+                        <label>Plataforma
+                            <input type="text" id="game-platform-input" placeholder="Ej. PC, Switch, PS5...">
+                        </label>
+                        <label>Año
+                            <input type="number" id="game-year-input" min="1970" max="2035" step="1" placeholder="Ej. 2024">
+                        </label>
+                        <label>Estado
+                            <select id="game-status-input">
+                                <option value="Jugando">Jugando</option>
+                                <option value="Completado">Completado</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Abandonado">Abandonado</option>
+                            </select>
+                        </label>
+                        <label>Calificación (1–10)
+                            <input type="number" id="game-rating-input" min="1" max="10" step="0.5" placeholder="Ej. 9.5">
+                        </label>
+                        <label>Portada (enlace de imagen, p. ej. Imgur)
+                            <input type="url" id="game-cover-input" placeholder="https://i.imgur.com/...">
+                        </label>
+                        <label>Notas / Impresiones
+                            <textarea id="game-notes-input" rows="3" placeholder="Qué te gustó, dónde quedaste..."></textarea>
+                        </label>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-button">Guardar</button>
+                        <button type="button" id="delete-game-btn" class="secondary-button" style="display:none;color:#e06c75;">Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-message" class="save-message" role="status" aria-live="polite"></div>
+
+    <script src="apps-script-config.js"></script>
+    <script src="core/registry.js?v=18"></script>
+    <script src="core/utils.js?v=18"></script>
+    <script src="core/sync.js?v=18"></script>
+    <script src="modules/games/games.js?v=18"></script>
+    <script src="boot.js?v=18"></script>
+    <script src="core/global-search.js?v=18"></script>
+</body>
+</html>
