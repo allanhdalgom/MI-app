@@ -12,7 +12,6 @@ let readsState = (() => {
     }
 })();
 
-const expandedYears = new Set();
 const $r = (id) => document.getElementById(id);
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 const avg = (books) => {
@@ -157,6 +156,10 @@ function renderReads() {
         <div class="reads-stat"><b>${years.length}</b><span>años</span></div>
         <div class="reads-stat"><b>${fmt(avg(readsState.books))}</b><span>nota media</span></div>`;
 
+    // Recordar dónde estaba cada estantería antes de volver a pintar
+    const scrolls = {};
+    list.querySelectorAll(".reads-grid").forEach(r => { scrolls[r.dataset.shelf] = r.scrollLeft; });
+
     if (!shown.length) {
         list.innerHTML = `<p class="reads-empty">${readsState.books.length ? "Nada coincide con tu búsqueda." : "Aún no hay lecturas. Pulsa «+ Añadir lectura» para empezar."}</p>`;
         return;
@@ -166,31 +169,31 @@ function renderReads() {
     shown.forEach(b => (byYear[b.year] ||= []).push(b));
     list.innerHTML = Object.keys(byYear).sort((a, b) => b - a).map(y => {
         const g = byYear[y];
-        const isExpanded = expandedYears.has(String(y));
-        const isShelf = !isExpanded && sel.value === "ALL" && !q;
-        return `
-        <section class="reads-year-section" data-year-section="${y}">
-            <div class="reads-year-header">
-                <div class="reads-year-meta">
-                    <h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
-                </div>
-                <div class="reads-year-controls">
-                    ${isShelf ? `
-                    <button type="button" class="reads-shelf-btn" data-scroll-year="${y}" data-dir="-1" aria-label="Desplazar ${y} a la izquierda" title="Anterior">‹</button>
-                    <button type="button" class="reads-shelf-btn" data-scroll-year="${y}" data-dir="1" aria-label="Desplazar ${y} a la derecha" title="Siguiente">›</button>
-                    ` : ""}
-                    ${sel.value === "ALL" && !q ? `
-                    <button type="button" class="reads-toggle-view-btn" data-toggle-year="${y}">
-                        ${isExpanded ? "Vista estantería" : "Ver todo"}
-                    </button>
-                    ` : ""}
-                </div>
-            </div>
-            <div class="${isShelf ? "reads-shelf" : "reads-grid"}" data-shelf-year="${y}">
-                ${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}
-            </div>
-        </section>`;
+        return `<section class="reads-shelf"><div class="shelf-head"><h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
+                <div class="shelf-nav">
+                    <button type="button" data-slide="-1" aria-label="Ver anteriores de ${y}">‹</button>
+                    <button type="button" data-slide="1" aria-label="Ver siguientes de ${y}">›</button>
+                </div></div>
+                <div class="reads-grid" data-shelf="${y}">${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}</div></section>`;
     }).join("");
+
+    list.querySelectorAll(".reads-shelf").forEach(shelf => {
+        const row = shelf.querySelector(".reads-grid");
+        const nav = shelf.querySelector(".shelf-nav");
+        const [prev, next] = nav.children;
+        const update = () => {
+            const max = row.scrollWidth - row.clientWidth;
+            nav.hidden = max <= 1;
+            prev.disabled = row.scrollLeft <= 1;
+            next.disabled = row.scrollLeft >= max - 1;
+        };
+        [prev, next].forEach(btn => btn.addEventListener("click", () => {
+            row.scrollBy({ left: Number(btn.dataset.slide) * row.clientWidth * 0.85, behavior: "smooth" });
+        }));
+        row.scrollLeft = scrolls[row.dataset.shelf] || 0;
+        row.addEventListener("scroll", update, { passive: true });
+        new ResizeObserver(update).observe(row);
+    });
 
     // Si una portada no carga, se muestra el ícono
     list.querySelectorAll(".read-cover img").forEach(img => {
@@ -336,27 +339,6 @@ registerModule({
         });
 
         $r("reads-list").addEventListener("click", (e) => {
-            const scrollBtn = e.target.closest("[data-scroll-year]");
-            if (scrollBtn) {
-                e.stopPropagation();
-                const yr = scrollBtn.dataset.scrollYear;
-                const dir = Number(scrollBtn.dataset.dir);
-                const shelf = $r("reads-list").querySelector(`.reads-shelf[data-shelf-year="${yr}"]`);
-                if (shelf) {
-                    const step = Math.max(300, Math.round(shelf.clientWidth * 0.8));
-                    shelf.scrollBy({ left: dir * step, behavior: "smooth" });
-                }
-                return;
-            }
-            const toggleBtn = e.target.closest("[data-toggle-year]");
-            if (toggleBtn) {
-                e.stopPropagation();
-                const yr = String(toggleBtn.dataset.toggleYear);
-                if (expandedYears.has(yr)) expandedYears.delete(yr);
-                else expandedYears.add(yr);
-                renderReads();
-                return;
-            }
             const moveBtn = e.target.closest("[data-move]");
             if (moveBtn) {
                 e.stopPropagation();
