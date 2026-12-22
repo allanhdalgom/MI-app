@@ -12,6 +12,7 @@ let readsState = (() => {
     }
 })();
 
+const expandedYears = new Set();
 const $r = (id) => document.getElementById(id);
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 const avg = (books) => {
@@ -165,8 +166,30 @@ function renderReads() {
     shown.forEach(b => (byYear[b.year] ||= []).push(b));
     list.innerHTML = Object.keys(byYear).sort((a, b) => b - a).map(y => {
         const g = byYear[y];
-        return `<h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
-                <div class="reads-grid">${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}</div>`;
+        const isExpanded = expandedYears.has(String(y));
+        const isShelf = !isExpanded && sel.value === "ALL" && !q;
+        return `
+        <section class="reads-year-section" data-year-section="${y}">
+            <div class="reads-year-header">
+                <div class="reads-year-meta">
+                    <h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
+                </div>
+                <div class="reads-year-controls">
+                    ${isShelf ? `
+                    <button type="button" class="reads-shelf-btn" data-scroll-year="${y}" data-dir="-1" aria-label="Desplazar ${y} a la izquierda" title="Anterior">‹</button>
+                    <button type="button" class="reads-shelf-btn" data-scroll-year="${y}" data-dir="1" aria-label="Desplazar ${y} a la derecha" title="Siguiente">›</button>
+                    ` : ""}
+                    ${sel.value === "ALL" && !q ? `
+                    <button type="button" class="reads-toggle-view-btn" data-toggle-year="${y}">
+                        ${isExpanded ? "Vista estantería" : "Ver todo"}
+                    </button>
+                    ` : ""}
+                </div>
+            </div>
+            <div class="${isShelf ? "reads-shelf" : "reads-grid"}" data-shelf-year="${y}">
+                ${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}
+            </div>
+        </section>`;
     }).join("");
 
     // Si una portada no carga, se muestra el ícono
@@ -313,6 +336,27 @@ registerModule({
         });
 
         $r("reads-list").addEventListener("click", (e) => {
+            const scrollBtn = e.target.closest("[data-scroll-year]");
+            if (scrollBtn) {
+                e.stopPropagation();
+                const yr = scrollBtn.dataset.scrollYear;
+                const dir = Number(scrollBtn.dataset.dir);
+                const shelf = $r("reads-list").querySelector(`.reads-shelf[data-shelf-year="${yr}"]`);
+                if (shelf) {
+                    const step = Math.max(300, Math.round(shelf.clientWidth * 0.8));
+                    shelf.scrollBy({ left: dir * step, behavior: "smooth" });
+                }
+                return;
+            }
+            const toggleBtn = e.target.closest("[data-toggle-year]");
+            if (toggleBtn) {
+                e.stopPropagation();
+                const yr = String(toggleBtn.dataset.toggleYear);
+                if (expandedYears.has(yr)) expandedYears.delete(yr);
+                else expandedYears.add(yr);
+                renderReads();
+                return;
+            }
             const moveBtn = e.target.closest("[data-move]");
             if (moveBtn) {
                 e.stopPropagation();

@@ -551,3 +551,126 @@ body.reads-massively-body {
     box-shadow: 0 0 0 3px rgba(108, 138, 86, 0.35);
 }
 .read-cover img { pointer-events: none; }
+
+
+/* === ESTANTERÍAS CON SCROLL LATERAL POR AÑO === */
+.reads-year-section {
+    margin-top: 38px;
+}
+.reads-year-section:first-child {
+    margin-top: 12px;
+}
+
+.reads-year-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eeeeee;
+}
+
+.reads-year-header .reads-year {
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.reads-year-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.reads-shelf-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1.5px solid #212931;
+    color: #212931;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reads-shelf-btn:hover {
+    background: #212931;
+    color: #ffffff;
+}
+
+.reads-toggle-view-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1.5px solid #212931;
+    color: #212931;
+    height: 34px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reads-toggle-view-btn:hover {
+    background: #212931;
+    color: #ffffff;
+}
+
+.reads-shelf {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 2px 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c8cfd4 transparent;
+}
+
+.reads-shelf::-webkit-scrollbar {
+    height: 6px;
+}
+
+.reads-shelf::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.reads-shelf::-webkit-scrollbar-thumb {
+    background: #c8cfd4;
+    border-radius: 3px;
+}
+
+.reads-shelf::-webkit-scrollbar-thumb:hover {
+    background: #717981;
+}
+
+.reads-shelf .read-card {
+    flex: 0 0 360px;
+    max-width: 82vw;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 680px) {
+    .reads-year-header {
+        align-items: center;
+    }
+    .reads-shelf-btn {
+        display: none;
+    }
+    .reads-shelf .read-card {
+        flex: 0 0 84vw;
+        padding: 16px;
+        gap: 14px;
+    }
+}
