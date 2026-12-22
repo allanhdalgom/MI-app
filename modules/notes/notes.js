@@ -552,6 +552,8 @@
             loadState();
             bindEvents();
             render();
+            const wanted = new URLSearchParams(location.search).get("note");
+            if (wanted && state.notes.some(n => n.id === wanted)) openEditor(wanted);
         }
     });
 })();

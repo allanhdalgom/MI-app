@@ -140,7 +140,8 @@ function bookCardHtml(b, idx, total) {
 function renderReads() {
     const list = $r("reads-list");
     if (!list) return;
-    const q = $r("reads-search").value.trim().toLowerCase();
+    const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const q = norm($r("reads-search").value.trim());
     const sel = $r("reads-year");
     const years = [...new Set(readsState.books.map(b => b.year))].sort((a, b) => b - a);
     const previous = sel.value;
@@ -148,7 +149,7 @@ function renderReads() {
     sel.value = years.map(String).includes(previous) ? previous : "ALL";
 
     const shown = readsState.books
-        .filter(b => (sel.value === "ALL" || String(b.year) === sel.value) && `${b.title} ${b.author}`.toLowerCase().includes(q))
+        .filter(b => (sel.value === "ALL" || String(b.year) === sel.value) && norm(`${b.title} ${b.author || ""}`).includes(q))
         .sort((a, b) => b.year - a.year || sortBooksInYear(a, b));
 
     $r("reads-summary").innerHTML = `
@@ -280,13 +281,14 @@ function submitReadForm(ev) {
     const isNew = !book;
     const targetYear = Number(d.year) || new Date().getFullYear();
     if (isNew) {
-        const existingInYear = getBooksForYearSorted(targetYear);
         book = {
             id: "book_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            createdAt: Date.now(),
-            order: existingInYear.length
+            createdAt: Date.now()
         };
         readsState.books.push(book);
+    }
+    if (isNew || book.year !== targetYear) {
+        book.order = Math.min(0, ...getBooksForYearSorted(targetYear).map(b => Number(b.order) || 0)) - 1;
     }
     const rating = d.rating === "" ? "" : Math.min(10, Math.max(0, Number(d.rating)));
     Object.assign(book, {
@@ -368,6 +370,8 @@ registerModule({
         });
         setupReadsDragAndDrop($r("reads-list"));
         renderReads();
+        const wanted = new URLSearchParams(location.search).get("book");
+        if (wanted) openReadDetail(wanted);
     },
 
     sync: {

@@ -398,6 +398,8 @@ registerModule({
         });
 
         if (grid) setupGamesDragAndDrop(grid);
+        const wanted = new URLSearchParams(location.search).get("game");
+        if (wanted) setTimeout(() => openGameDetail(wanted), 0);
         renderGames();
     },
 

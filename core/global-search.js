@@ -45,7 +45,7 @@
                         subtitle: `Lecturas · ${b.author || "Autor desconocido"}`,
                         snippet: b.note || b.notes ? String(b.note || b.notes).slice(0, 90) : (b.year ? `Año ${b.year}` : ""),
                         badge: "Lecturas",
-                        href: "lecturas.html",
+                        href: `lecturas.html?book=${encodeURIComponent(b.id)}`,
                         icon: "📖"
                     });
                 });
@@ -65,11 +65,26 @@
                         subtitle: `Videojuegos · ${g.platform || "PC"} · ${g.status || "Pendiente"}`,
                         snippet: g.notes ? String(g.notes).slice(0, 90) : "",
                         badge: "Juegos",
-                        href: "juegos.html",
+                        href: `juegos.html?game=${encodeURIComponent(g.id)}`,
                         icon: "🎮"
                     });
                 });
             }
+        } catch (err) {}
+
+        // Notas
+        try {
+            const data = JSON.parse(localStorage.getItem("worldCodex_notes_v1") || "{}");
+            (data.notes || []).forEach((n) => {
+                results.push({
+                    title: n.title || "Nota sin título",
+                    subtitle: "Notas",
+                    snippet: String(n.content || "").replace(/<[^>]+>/g, " "),
+                    badge: "Notas",
+                    href: `notas.html?note=${encodeURIComponent(n.id)}`,
+                    icon: "📝"
+                });
+            });
         } catch (err) {}
 
         return results;
@@ -160,26 +175,28 @@
         const list = document.getElementById("folio-gs-list");
 
         function render(q) {
-            const term = (q || "").trim().toLowerCase();
+            const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            const term = norm((q || "").trim());
             const all = getItems();
             const filtered = term
                 ? all.filter((it) =>
-                    it.title.toLowerCase().includes(term) ||
-                    it.subtitle.toLowerCase().includes(term) ||
-                    it.snippet.toLowerCase().includes(term)
+                    norm(it.title).includes(term) ||
+                    norm(it.subtitle).includes(term) ||
+                    norm(it.snippet).includes(term)
                   )
                 : all.slice(0, 12);
 
             if (!filtered.length) {
-                list.innerHTML = `<div class="folio-gs-empty">No se encontraron resultados${term ? ` para "${term}"` : ""}.</div>`;
+                list.innerHTML = `<div class="folio-gs-empty">No se encontraron resultados${term ? ` para "${esc(term)}"` : ""}.</div>`;
                 return;
             }
             list.innerHTML = filtered.slice(0, 25).map((it) => `
                 <a class="folio-gs-item" href="${it.href}">
                     <span class="folio-gs-icon">${it.icon}</span>
                     <div class="folio-gs-meta">
-                        <div class="folio-gs-title">${it.title}</div>
-                        <div class="folio-gs-sub">${it.subtitle}</div>
+                        <div class="folio-gs-title">${esc(it.title)}</div>
+                        <div class="folio-gs-sub">${esc(it.subtitle)}</div>
                     </div>
                     <span class="folio-gs-badge">${it.badge}</span>
                 </a>
