@@ -552,33 +552,38 @@ body.reads-massively-body {
 }
 .read-cover img { pointer-events: none; }
 
+
+/* Botones para elegir la vista */
+.shelf-nav { display: none; }
+.vista-switch { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.vista-switch button { font: 900 12px 'Source Sans 3', sans-serif; padding: 9px 16px; border: 1.5px solid #212931; background: #fff; color: #212931; cursor: pointer; }
+.vista-switch button[aria-pressed="true"] { background: #212931; color: #fff; }
 /* === Modo estantería: una fila deslizable por año === */
-.reads-summary { margin-bottom: 16px; }
-.reads-stat { padding: 12px 6px; }
-.reads-stat b { font-size: 28px; }
-.shelf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 22px 0 12px; border-bottom: 2px solid #212931; padding-bottom: 8px; }
-.shelf-head .reads-year { margin: 0; padding: 0; border: 0; text-align: left; font-size: 24px; }
-.shelf-head .reads-year small { display: inline; margin-left: 12px; }
-.shelf-nav { display: flex; gap: 6px; flex-shrink: 0; }
-.shelf-nav[hidden] { display: none; }
-.shelf-nav button { width: 34px; height: 34px; border: 1.5px solid #212931; background: #fff; color: #212931; font-size: 20px; cursor: pointer; }
-.shelf-nav button:hover:not(:disabled) { background: #212931; color: #fff; }
-.shelf-nav button:disabled { opacity: 0.25; cursor: default; }
-.reads-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding: 4px 0 12px; scrollbar-width: thin; }
-.reads-grid .read-card { flex: 0 0 min(340px, 86%); box-sizing: border-box; scroll-snap-align: start; padding: 14px; gap: 14px; }
-.reads-grid .read-body { gap: 4px; }
-.reads-grid .read-body h3,
-.reads-grid .read-note { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-.reads-grid .read-body h3 { -webkit-line-clamp: 2; font-size: 16px; }
-.reads-grid .read-note { -webkit-line-clamp: 3; white-space: normal; line-height: 1.5; }
-.reads-grid .read-author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.reads-grid .read-actions { gap: 4px; }
-.reads-grid .read-actions button { padding: 4px 7px; }
+body.vista-estante .reads-summary { margin-bottom: 16px; }
+body.vista-estante .reads-stat { padding: 12px 6px; }
+body.vista-estante .reads-stat b { font-size: 28px; }
+body.vista-estante .shelf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 22px 0 12px; border-bottom: 2px solid #212931; padding-bottom: 8px; }
+body.vista-estante .shelf-head .reads-year { margin: 0; padding: 0; border: 0; text-align: left; font-size: 24px; }
+body.vista-estante .shelf-head .reads-year small { display: inline; margin-left: 12px; }
+body.vista-estante .shelf-nav { display: flex; gap: 6px; flex-shrink: 0; }
+body.vista-estante .shelf-nav[hidden] { display: none; }
+body.vista-estante .shelf-nav button { width: 34px; height: 34px; border: 1.5px solid #212931; background: #fff; color: #212931; font-size: 20px; cursor: pointer; }
+body.vista-estante .shelf-nav button:hover:not(:disabled) { background: #212931; color: #fff; }
+body.vista-estante .shelf-nav button:disabled { opacity: 0.25; cursor: default; }
+body.vista-estante .reads-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding: 4px 0 12px; scrollbar-width: thin; }
+body.vista-estante .reads-grid .read-card { flex: 0 0 min(340px, 86%); box-sizing: border-box; scroll-snap-align: start; padding: 14px; gap: 14px; }
+body.vista-estante .reads-grid .read-body { gap: 4px; }
+body.vista-estante .reads-grid .read-body h3, body.vista-estante .reads-grid .read-note { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+body.vista-estante .reads-grid .read-body h3 { -webkit-line-clamp: 2; font-size: 16px; }
+body.vista-estante .reads-grid .read-note { -webkit-line-clamp: 3; white-space: normal; line-height: 1.5; }
+body.vista-estante .reads-grid .read-author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.vista-estante .reads-grid .read-actions { gap: 4px; }
+body.vista-estante .reads-grid .read-actions button { padding: 4px 7px; }
 @media (max-width: 680px) {
-    .reads-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .reads-stat { border-bottom: 0; border-right: 2px solid #eeeeee; }
-    .reads-stat:last-child { border-right: 0; }
-    .shelf-head .reads-year small { display: block; margin: 2px 0 0; }
+    body.vista-estante .reads-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.vista-estante .reads-stat { border-bottom: 0; border-right: 2px solid #eeeeee; }
+    body.vista-estante .reads-stat:last-child { border-right: 0; }
+    body.vista-estante .shelf-head .reads-year small { display: block; margin: 2px 0 0; }
 }
 
 .rd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -586,15 +591,15 @@ body.reads-massively-body {
 
 /* Teléfono: tarjetas verticales tipo estantería */
 @media (max-width: 680px) {
-    .massively-main { padding: 24px 14px 40px; }
-    .shelf-head { margin: 18px 0 10px; }
-    .shelf-nav { display: none; }
-    .reads-grid { gap: 10px; scroll-padding: 0; }
-    .reads-grid .read-card { flex: 0 0 42%; flex-direction: column; gap: 8px; padding: 8px; text-align: center; }
-    .reads-grid .read-cover { flex: none; width: 100%; height: auto; aspect-ratio: 2 / 3; }
-    .reads-grid .read-body { flex: none; }
-    .reads-grid .read-body h3 { font-size: 14px; }
-    .reads-grid .read-author, .reads-grid .read-note { font-size: 12px; }
-    .reads-grid .read-note { -webkit-line-clamp: 2; }
-    .reads-grid .read-actions { display: none; }
+    body.vista-estante .massively-main { padding: 24px 14px 40px; }
+    body.vista-estante .shelf-head { margin: 18px 0 10px; }
+    body.vista-estante .shelf-nav { display: none; }
+    body.vista-estante .reads-grid { gap: 10px; scroll-padding: 0; }
+    body.vista-estante .reads-grid .read-card { flex: 0 0 42%; flex-direction: column; gap: 8px; padding: 8px; text-align: center; }
+    body.vista-estante .reads-grid .read-cover { flex: none; width: 100%; height: auto; aspect-ratio: 2 / 3; }
+    body.vista-estante .reads-grid .read-body { flex: none; }
+    body.vista-estante .reads-grid .read-body h3 { font-size: 14px; }
+    body.vista-estante .reads-grid .read-author, body.vista-estante .reads-grid .read-note { font-size: 12px; }
+    body.vista-estante .reads-grid .read-note { -webkit-line-clamp: 2; }
+    body.vista-estante .reads-grid .read-actions { display: none; }
 }

@@ -383,6 +383,18 @@ registerModule({
             }
         });
         setupReadsDragAndDrop($r("reads-list"));
+
+        // La vista elegida se recuerda en este dispositivo
+        const vistaBtns = document.querySelectorAll("[data-vista]");
+        const setVista = (vista) => {
+            document.body.classList.toggle("vista-estante", vista === "estante");
+            vistaBtns.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.vista === vista)));
+        };
+        vistaBtns.forEach(btn => btn.addEventListener("click", () => {
+            localStorage.setItem("folio_reads_vista", btn.dataset.vista);
+            setVista(btn.dataset.vista);
+        }));
+        setVista(localStorage.getItem("folio_reads_vista") === "clasica" ? "clasica" : "estante");
         renderReads();
         const wanted = new URLSearchParams(location.search).get("book");
         if (wanted) openReadDetail(wanted);
