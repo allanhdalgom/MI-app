@@ -170,12 +170,12 @@ function renderReads() {
     shown.forEach(b => (byYear[b.year] ||= []).push(b));
     list.innerHTML = Object.keys(byYear).sort((a, b) => b - a).map(y => {
         const g = byYear[y];
-        return `<section class="reads-shelf"><div class="shelf-head"><h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
+        return `<div class="reads-shelf"><div class="shelf-head"><h2 class="reads-year">${y}<small>${g.length} ${g.length === 1 ? "lectura" : "lecturas"} · nota media ${fmt(avg(g))}</small></h2>
                 <div class="shelf-nav">
                     <button type="button" data-slide="-1" aria-label="Ver anteriores de ${y}">‹</button>
                     <button type="button" data-slide="1" aria-label="Ver siguientes de ${y}">›</button>
                 </div></div>
-                <div class="reads-grid" data-shelf="${y}">${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}</div></section>`;
+                <div class="reads-grid" data-shelf="${y}">${g.map((b, i) => bookCardHtml(b, i, g.length)).join("")}</div></div>`;
     }).join("");
 
     list.querySelectorAll(".reads-shelf").forEach(shelf => {
@@ -242,6 +242,20 @@ function openReadDetail(id) {
     $r("rd-edit-btn").onclick = () => {
         closeReadDetail();
         openReadForm(b.id);
+    };
+
+    const group = getBooksForYearSorted(b.year);
+    const pos = group.findIndex(x => x.id === b.id);
+    [["rd-prev", -1, pos === 0], ["rd-next", 1, pos === group.length - 1]].forEach(([btnId, dir, off]) => {
+        $r(btnId).disabled = off;
+        $r(btnId).onclick = () => { moveBook(b.id, dir); openReadDetail(b.id); };
+    });
+    $r("rd-del-btn").onclick = () => {
+        if (!confirm("¿Eliminar esta lectura?")) return;
+        readsState.books = readsState.books.filter(x => x.id !== b.id);
+        saveData("Lectura eliminada");
+        closeReadDetail();
+        renderReads();
     };
 
     modal.classList.add("open");

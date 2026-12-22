@@ -580,3 +580,21 @@ body.reads-massively-body {
     .reads-stat:last-child { border-right: 0; }
     .shelf-head .reads-year small { display: block; margin: 2px 0 0; }
 }
+
+.rd-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-actions button:disabled { opacity: 0.3; }
+
+/* Teléfono: tarjetas verticales tipo estantería */
+@media (max-width: 680px) {
+    .massively-main { padding: 24px 14px 40px; }
+    .shelf-head { margin: 18px 0 10px; }
+    .shelf-nav { display: none; }
+    .reads-grid { gap: 10px; scroll-padding: 0; }
+    .reads-grid .read-card { flex: 0 0 42%; flex-direction: column; gap: 8px; padding: 8px; text-align: center; }
+    .reads-grid .read-cover { flex: none; width: 100%; height: auto; aspect-ratio: 2 / 3; }
+    .reads-grid .read-body { flex: none; }
+    .reads-grid .read-body h3 { font-size: 14px; }
+    .reads-grid .read-author, .reads-grid .read-note { font-size: 12px; }
+    .reads-grid .read-note { -webkit-line-clamp: 2; }
+    .reads-grid .read-actions { display: none; }
+}
