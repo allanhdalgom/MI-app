@@ -290,7 +290,7 @@ function submitGameForm(e) {
         platform: $g("game-platform-input").value.trim(),
         year: ($g("game-year-input")?.value || "").trim(),
         status: $g("game-status-input").value,
-        rating: $g("game-rating-input").value,
+        rating: $g("game-rating-input").value.trim().replace(",", "."),
         cover: $g("game-cover-input").value.trim(),
         notes: $g("game-notes-input").value.trim(),
         order: prev && typeof prev.order === "number" ? prev.order : getActiveGamesSorted().length,

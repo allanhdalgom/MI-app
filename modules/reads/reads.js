@@ -304,7 +304,7 @@ function submitReadForm(ev) {
     if (isNew || book.year !== targetYear) {
         book.order = Math.min(0, ...getBooksForYearSorted(targetYear).map(b => Number(b.order) || 0)) - 1;
     }
-    const rating = d.rating === "" ? "" : Math.min(10, Math.max(0, Number(d.rating)));
+    const rating = d.rating === "" ? "" : Math.min(10, Math.max(0, Number(String(d.rating).trim().replace(",", "."))));
     Object.assign(book, {
         title: d.title.trim() || "Sin título",
         author: d.author.trim(),
