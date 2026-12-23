@@ -29,10 +29,10 @@ function updateCloudWidgetUI(state = "idle") {
         return;
     }
 
-    const text = state === "syncing" ? "Sincronizando..." : "☁ Drive Sync";
+    const { text, pending } = syncStatus(state);
     widget.innerHTML = `
         <button type="button" id="manual-cloud-sync-btn" class="cloud-status-pill" title="Haz clic para sincronizar ahora con Google Drive">
-            <span class="cloud-dot ${state === "syncing" ? "syncing" : ""}"></span>
+            <span class="cloud-dot ${state === "syncing" ? "syncing" : ""} ${pending ? "pending" : ""}"></span>
             <span>${text}</span>
         </button>
     `;
@@ -40,6 +40,22 @@ function updateCloudWidgetUI(state = "idle") {
     document.getElementById("manual-cloud-sync-btn")?.addEventListener("click", () => {
         syncNow(true);
     });
+}
+
+const lastSyncKey = () => syncStateKey().replace("syncstate", "lastsync");
+
+function syncStatus(state) {
+    if (state === "syncing") return { text: "Sincronizando..." };
+    const st = getSyncState();
+    const pending = st.bootstrapped ? diffLocal(st, localRecordMap()).length : 0;
+    if (pending) return { text: `⚠ ${pending} sin subir`, pending };
+    const last = Number(localStorage.getItem(lastSyncKey()));
+    if (!last) return { text: "☁ Sin sincronizar aún" };
+    const date = new Date(last);
+    const when = date.toDateString() === new Date().toDateString()
+        ? date.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })
+        : date.toLocaleDateString("es", { day: "numeric", month: "short" });
+    return { text: `☁ Al día · ${when}` };
 }
 
 /* ---------- Estado de sincronización de este dispositivo ---------- */
@@ -227,6 +243,7 @@ async function syncNow(manual = false) {
     if (!getSyncEndpoint()) return;
     if (navigator.onLine === false) {
         logSync("sin conexión: los cambios se subirán al volver internet");
+        updateCloudWidgetUI("idle");
         if (manual) showMessage("Sin conexión: tus cambios se guardan aquí y se subirán al volver internet.", true);
         return;
     }
@@ -241,6 +258,7 @@ async function syncNow(manual = false) {
             // ¿quedaron cambios locales pendientes (p. ej. editados durante la subida)?
             if (diffLocal(getSyncState(), localRecordMap()).length) syncAgain = true;
         } while (syncAgain && ++rounds < 5);
+        localStorage.setItem(lastSyncKey(), String(Date.now()));
     } catch (err) {
         console.error("Error de sincronización:", err);
         logSync("ERROR: " + err.message);

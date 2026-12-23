@@ -944,3 +944,36 @@ html:not([data-view="portal"]) .navbar .nav-links > button {
 html:not([data-view="portal"]) .navbar .nav-links > .nav-new-btn { border-color: var(--accent); color: var(--accent) !important; }
 html:not([data-view="portal"]) .navbar .nav-links > a:hover,
 html:not([data-view="portal"]) .navbar .nav-links > button:hover { border-color: var(--accent); color: var(--accent) !important; }
+
+/* === Menú principal === */
+html[data-view="menu"] #welcome-gateway { max-width: 900px; margin: 0 auto; padding: 32px 20px 48px; }
+html[data-view="menu"] .folio-greeting { text-align: center; margin-bottom: 24px; }
+html[data-view="menu"] .folio-greeting h1 { font-family: 'Fraunces', serif; }
+html[data-view="menu"] .folio-greeting p, html[data-view="menu"] .folio-overline { color: var(--muted); }
+html[data-view="menu"] :is(.coverflow-stage, .coverflow-controls, .cf-hint, #folio-ambient-bg) { display: none !important; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.menu-tile { position: relative; display: flex; }
+.menu-open { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 18px 16px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-card); font-family: inherit; cursor: pointer; }
+.menu-open:hover { border-color: var(--accent); }
+.menu-open strong { font-family: 'Fraunces', serif; font-size: 18px; }
+.menu-open span:last-child { color: var(--muted); font-size: 12.5px; }
+.menu-icon { font-size: 26px; color: var(--accent); }
+.menu-edit { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.menu-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+
+/* === Ficha rápida y editor plegado === */
+.quick-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.5); display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
+.quick-card { width: 100%; max-width: 400px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.quick-card label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; }
+.quick-card input, .quick-card select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg-paper); color: var(--ink); }
+.quick-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.more-fields { margin: 14px 0; border-top: 1px dashed var(--border); }
+.more-fields > summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--accent); }
+.cloud-dot.pending { background: var(--ochre) !important; }
+html[data-view="menu"] .folio-greeting h1 { color: var(--ink) !important; text-shadow: none !important; }
+html[data-view="menu"] .menu-grid { width: 100%; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+@media (max-width: 600px) {
+    .admin-tabs { flex-wrap: nowrap !important; overflow-x: auto; }
+    .admin-tabs .admin-tab-btn { flex: 0 0 auto; }
+    .admin-section .section-heading p { display: none; }
+}

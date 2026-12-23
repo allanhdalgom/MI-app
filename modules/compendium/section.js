@@ -42,6 +42,39 @@ function initSectionPage() {
     document.getElementById("section-subtitle").textContent = meta.description || "Organiza tus entradas en grupos personalizados o ábrelas para leer su crónica.";
 
     const createInSection = (presetGroup = "") => {
+        openQuickFicha(currentType === "ALL" ? "" : currentType, presetGroup);
+    };
+
+    document.getElementById("section-new-btn");
+    const existingDyn = nav.querySelectorAll(".dyn-nav-link");
+    existingDyn.forEach(el => el.remove());
+
+    const sections = Array.isArray(appState.sections) ? appState.sections : [];
+    sections.forEach(sec => {
+        const a = document.createElement("a");
+        a.href = buildPageUrl("section.html", { type: sec.id });
+        a.className = "dyn-nav-link";
+        a.textContent = sec.name;
+        if (newBtn) nav.insertBefore(a, newBtn);
+        else nav.appendChild(a);
+    });
+}
+
+function initSectionPage() {
+    const container = document.getElementById("section-entries-container");
+    if (!container) return;
+
+    renderDynamicSectionNav();
+
+    const currentType = (urlParams.get("type") || "ALL").toUpperCase();
+    const meta = getSectionMeta(currentType);
+
+    document.title = `${meta.name} | World Codex`;
+    document.getElementById("section-overline").textContent = isFreeUniverseActive() ? "Espacio independiente" : (currentType === "ALL" ? "Todas las páginas" : "Sección del cuaderno");
+    document.getElementById("section-title").textContent = `${meta.icon ? meta.icon + " " : ""}${meta.name}`;
+    document.getElementById("section-subtitle").textContent = meta.description || "Organiza tus entradas en grupos personalizados o ábrelas para leer su crónica.";
+
+    const createInSection = (presetGroup = "") => {
         const name = prompt(`Nombre del nuevo registro en ${meta.name}:`);
         if (!name || !name.trim()) return;
         const targetType = currentType === "ALL" ? ((appState.sections?.[0]?.id) || "GENERAL") : currentType;
