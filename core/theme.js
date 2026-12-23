@@ -43,7 +43,7 @@
     window.addEventListener("storage", syncTheme);
 
     function injectThemeToggle() {
-        const navLinks = document.querySelector(".navbar .nav-links");
+        const navLinks = document.querySelector(".navbar .nav-links, .massively-nav-right");
         if (!navLinks || document.getElementById("theme-toggle-btn")) return;
 
         const btn = document.createElement("button");
