@@ -55,6 +55,7 @@ function initPortalPage() {
     ` : "";
 
     grid.innerHTML = emptyNoticeHtml + sectionsHtml + allCardHtml;
+    renderPendingLinks();
 
     // MODAL DE CREAR / EDITAR SECCIÓN
     const modal = document.getElementById("section-modal");

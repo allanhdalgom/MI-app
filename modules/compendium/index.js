@@ -30,6 +30,8 @@ registerModule({
         initSectionPage();
         initEntryPage();
         initAdminPage();
+        initCompendiumMenuLinks();
+        initWikiAutocomplete();
     },
 
     sync: {

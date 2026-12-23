@@ -1,5 +1,5 @@
 /* Folio · service worker */
-const VERSION = "24";
+const VERSION = "25";
 const CACHE = "folio-v" + VERSION;
 
 const APP_SHELL = [
@@ -9,7 +9,7 @@ const APP_SHELL = [
     "core/modules-menu.js", "core/coverflow.css", "core/coverflow.js",
     "modules/compendium/data.js", "modules/compendium/wiki.js", "modules/compendium/graphics.js",
     "modules/compendium/portal.js", "modules/compendium/section.js", "modules/compendium/entry.js",
-    "modules/compendium/admin.js", "modules/compendium/index.js", "modules/compendium/export.js",
+    "modules/compendium/admin.js", "modules/compendium/index.js", "modules/compendium/links.js", "modules/compendium/export.js",
     "modules/reads/reads.js","modules/notes/notes.js", "modules/reads/reads.css","modules/notes/notes.css",
     "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];

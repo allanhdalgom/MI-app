@@ -917,3 +917,18 @@ select option,
         padding: 24px 18px;
     }
 }
+/* === Anotaciones sin ficha y autocompletado [[ ]] === */
+.pending-links { margin-top: 32px; }
+.pending-links h2 { font-size: 20px; margin-bottom: 4px; }
+.pending-links p { color: var(--muted); font-size: 14px; }
+.pending-links ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.pending-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.pending-info { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.pending-info span { color: var(--muted); font-size: 13px; }
+.pending-info a { text-decoration: underline; }
+.pending-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#wiki-suggest { position: absolute; z-index: 1000; margin: 0; padding: 4px; list-style: none; max-height: 220px; overflow-y: auto; background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 10px; }
+#wiki-suggest[hidden] { display: none; }
+#wiki-suggest li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+#wiki-suggest li small { color: var(--muted); }
+#wiki-suggest li[aria-selected="true"], #wiki-suggest li:hover { background: var(--accent-soft); }
