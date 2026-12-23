@@ -4,15 +4,15 @@
 ========================================= */
 
 .notes-body {
-    --n-bg: #f4efe4;
+    --n-bg: #f6f2e9;
     --n-bg-pattern: rgba(74, 58, 40, 0.055);
     --n-sidebar: #e9e1d0;
-    --n-surface: #fbf8f1;
+    --n-surface: #fffdf8;
     --n-surface-alt: #efe7d7;
     --n-ink: #2b241d;
     --n-muted: #6c5f50;
-    --n-forest: #2d4d3a;
-    --n-forest-hover: #213a2b;
+    --n-forest: #a9482a;
+    --n-forest-hover: #8c3a20;
     --n-brown: #5c4330;
     --n-gold: #a98647;
     --n-border: #d5c8b0;
@@ -28,18 +28,18 @@
 }
 
 html[data-theme="dark"] .notes-body {
-    --n-bg: #181c19;
+    --n-bg: #161412;
     --n-bg-pattern: rgba(212, 184, 122, 0.045);
-    --n-sidebar: #141815;
-    --n-surface: #202521;
-    --n-surface-alt: #282f29;
+    --n-sidebar: #1b1815;
+    --n-surface: #201d19;
+    --n-surface-alt: #2b2722;
     --n-ink: #e8e1d3;
     --n-muted: #a39b8c;
-    --n-forest: #4c7c5e;
-    --n-forest-hover: #5e9472;
+    --n-forest: #c0603e;
+    --n-forest-hover: #dc734e;
     --n-brown: #c2a07a;
     --n-gold: #c9a660;
-    --n-border: #333b34;
+    --n-border: #3a342c;
     --n-danger: #d46d62;
     --n-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
@@ -88,7 +88,7 @@ html[data-theme="dark"] .notes-body {
 
 .notes-primary-btn {
     background: var(--n-forest);
-    color: #fbf8f1;
+    color: #fffdf8;
     border: 1px solid transparent;
     border-radius: 10px;
     padding: 11px 16px;
@@ -288,7 +288,7 @@ html[data-theme="dark"] .notes-body {
 }
 .note-card:hover { transform: translateY(-2px); border-color: var(--n-forest); }
 .note-card[data-sec="diario"] { border-top-color: #7d5a3b; }
-.note-card[data-sec="lecturas"] { border-top-color: #2d4d3a; }
+.note-card[data-sec="lecturas"] { border-top-color: #a9482a; }
 .note-card[data-sec="ideas"] { border-top-color: #a98647; }
 .note-card[data-sec="estudios"] { border-top-color: #3f5d6b; }
 .note-card[data-sec="colecciones"] { border-top-color: #6b4e61; }

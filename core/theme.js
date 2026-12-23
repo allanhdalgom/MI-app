@@ -18,7 +18,8 @@
     }
 
     const activeUniverse = localStorage.getItem(UNIVERSE_KEY) || "canon";
-    document.documentElement.setAttribute("data-universe", activeUniverse);
+    const isModulePage = /(notas|lecturas|juegos|grafo)(\.html)?$/.test(window.location.pathname);
+    document.documentElement.setAttribute("data-universe", isModulePage ? "canon" : activeUniverse);
 
     window.WORLD_CODEX_CONTEXT = {
         universe: activeUniverse,
@@ -31,6 +32,15 @@
         applyUniverseUIAdjustments(activeUniverse);
         propagateUniverseLinks(activeUniverse);
     });
+
+    function syncTheme() {
+        const theme = localStorage.getItem(THEME_KEY) || "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        const btn = document.getElementById("theme-toggle-btn");
+        if (btn) updateToggleLabel(btn, theme);
+    }
+    window.addEventListener("pageshow", syncTheme);
+    window.addEventListener("storage", syncTheme);
 
     function injectThemeToggle() {
         const navLinks = document.querySelector(".navbar .nav-links");

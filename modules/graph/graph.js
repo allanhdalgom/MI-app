@@ -28,7 +28,7 @@
         const el = document.getElementById("graph-sync-status");
         if (!el) return;
         el.textContent = text;
-        el.style.color = isError ? "#ffa198" : "rgba(255,255,255,0.75)";
+        el.style.color = isError ? "var(--accent)" : "var(--muted)";
     }
 
     function getSyncUrl() {
@@ -157,21 +157,21 @@
     function drawGraph(svg) {
         const cx = 480, cy = 280;
         if (!nodes.length) {
-            svg.innerHTML = `<text x="${cx}" y="${cy}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="16">Aún no hay fichas guardadas en este navegador. Pulsa "☁ Sincronizar Drive".</text>`;
+            svg.innerHTML = `<text x="${cx}" y="${cy}" text-anchor="middle" fill="var(--muted)" font-size="16">Aún no hay fichas guardadas en este navegador. Pulsa "☁ Sincronizar Drive".</text>`;
             return;
         }
 
         const edgesSvg = links.map((l, idx) => {
             const a = nodes[l.from], b = nodes[l.to];
-            return `<line class="graph-edge" data-idx="${idx}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="rgba(255,255,255,0.24)" stroke-width="1.6" />`;
+            return `<line class="graph-edge" data-idx="${idx}" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--border)" stroke-width="1.6" />`;
         }).join("");
 
         const nodesSvg = nodes.map((n, idx) => {
             const safeTitle = n.title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
             return `
             <g class="graph-node" data-idx="${idx}" transform="translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})" style="cursor:grab;">
-                <circle r="17" fill="${n.color}" stroke="rgba(255,255,255,0.85)" stroke-width="2" />
-                <text y="33" text-anchor="middle" fill="#f4f6f8" font-size="12.5" font-weight="600" style="pointer-events:none;user-select:none;">${safeTitle.slice(0, 24)}</text>
+                <circle r="17" fill="${n.color}" stroke="var(--surface)" stroke-width="2" />
+                <text y="33" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600" style="pointer-events:none;user-select:none;">${safeTitle.slice(0, 24)}</text>
                 <title>${safeTitle} (${n.type}) — Arrastra para mover o clic para abrir</title>
             </g>`;
         }).join("");

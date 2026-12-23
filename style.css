@@ -932,3 +932,15 @@ select option,
 #wiki-suggest li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; }
 #wiki-suggest li small { color: var(--muted); }
 #wiki-suggest li[aria-selected="true"], #wiki-suggest li:hover { background: var(--accent-soft); }
+
+/* === Barra superior: botones legibles y uniformes === */
+html:not([data-view="portal"]) .navbar .nav-links { gap: 8px; }
+html:not([data-view="portal"]) .navbar .nav-links > a,
+html:not([data-view="portal"]) .navbar .nav-links > button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 13px;
+    border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--ink) !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px !important; font-weight: 600; cursor: pointer;
+}
+html:not([data-view="portal"]) .navbar .nav-links > .nav-new-btn { border-color: var(--accent); color: var(--accent) !important; }
+html:not([data-view="portal"]) .navbar .nav-links > a:hover,
+html:not([data-view="portal"]) .navbar .nav-links > button:hover { border-color: var(--accent); color: var(--accent) !important; }

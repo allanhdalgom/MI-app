@@ -603,3 +603,13 @@ body.vista-estante .reads-grid .read-actions button { padding: 4px 7px; }
     body.vista-estante .reads-grid .read-note { -webkit-line-clamp: 2; }
     body.vista-estante .reads-grid .read-actions { display: none; }
 }
+
+/* === Modo oscuro === */
+html[data-theme="dark"] .massively-main, html[data-theme="dark"] .read-card, html[data-theme="dark"] .read-detail-card { background: #1d1b18; color: #ede6d8; border-color: #3a342c; }
+html[data-theme="dark"] .reads-stat, html[data-theme="dark"] .reads-summary, html[data-theme="dark"] .reads-year, html[data-theme="dark"] .massively-toolbar, html[data-theme="dark"] .rd-note, html[data-theme="dark"] .rd-actions, html[data-theme="dark"] body.vista-estante .shelf-head { border-color: #3a342c; }
+html[data-theme="dark"] .reads-stat b, html[data-theme="dark"] .reads-year, html[data-theme="dark"] .read-body h3, html[data-theme="dark"] .read-rating, html[data-theme="dark"] .rd-title, html[data-theme="dark"] .rd-note, html[data-theme="dark"] .read-note { color: #ede6d8; }
+html[data-theme="dark"] .reads-year small, html[data-theme="dark"] .reads-stat span, html[data-theme="dark"] .read-author, html[data-theme="dark"] .rd-author, html[data-theme="dark"] .reads-empty { color: #a69d8e; }
+html[data-theme="dark"] .massively-input, html[data-theme="dark"] .vista-switch button, html[data-theme="dark"] body.vista-estante .shelf-nav button { background: #26231f; color: #ede6d8; border-color: #4a433a; }
+html[data-theme="dark"] .massively-btn-outline, html[data-theme="dark"] .read-actions button, html[data-theme="dark"] .read-actions button:disabled:hover { color: #ede6d8; border-color: #6a6156; }
+html[data-theme="dark"] .massively-btn-primary, html[data-theme="dark"] .vista-switch button[aria-pressed="true"], html[data-theme="dark"] .read-actions button:hover:not(:disabled), html[data-theme="dark"] body.vista-estante .shelf-nav button:hover:not(:disabled) { background: #ede6d8; color: #1d1b18; border-color: #ede6d8; }
+html[data-theme="dark"] .read-cover, html[data-theme="dark"] .rd-cover-wrap { background: #2b2722; }
