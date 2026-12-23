@@ -1,5 +1,5 @@
 /* Folio · service worker */
-const VERSION = "25";
+const VERSION = "26";
 const CACHE = "folio-v" + VERSION;
 
 const APP_SHELL = [

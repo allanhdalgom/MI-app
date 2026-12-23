@@ -577,3 +577,6 @@ html[data-theme="dark"] .notes-body {
     .notes-menu-toggle { display: inline-flex; }
     .notes-view-container { padding: 20px 16px 50px; }
 }
+/* Notas largas: que el texto no se encoja y quede debajo de etiquetas/adjuntos */
+.notes-editor-body { flex: 1 1 auto; min-height: 0; }
+.notes-editor-body > * { flex-shrink: 0; }
