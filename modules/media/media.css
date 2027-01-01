@@ -1,5 +1,5 @@
-body.media{--bg:#e9eef8;--surface:#fff;--ink:#101830;--muted:#56617d;--accent:#2348d8;--on:#fff;--border:#c3cde6;--font:'Chakra Petch',sans-serif;--r:6px;--w:170px;--ratio:3/4;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
-[data-theme=dark] body.media{--bg:#090e1f;--surface:#141c36;--ink:#eef2ff;--muted:#9aa6c9;--accent:#5b8cff;--on:#06102b;--border:#2a365f}
+body.media{--bg:#f1eef6;--surface:#fff;--ink:#22152f;--muted:#6b5b7a;--accent:#7a2fc2;--on:#fff;--border:#22152f;--font:'Pixelify Sans',sans-serif;--r:6px;--w:170px;--ratio:3/4;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+[data-theme=dark] body.media{--bg:#1d1029;--surface:#2d1a3e;--ink:#fbf4ff;--muted:#bda9cc;--accent:#ffd23f;--on:#231300;--border:#6d4a8a}
 body.movies{--bg:#f8ecea;--ink:#2b0d12;--muted:#7d535a;--accent:#9d1b32;--border:#dfbcbc;--font:'Limelight',serif;--r:2px;--w:160px;--ratio:2/3}
 [data-theme=dark] body.movies{--bg:#1c070c;--surface:#2d0e15;--ink:#fff1dc;--muted:#c79d97;--accent:#f2b84b;--on:#2b0d12;--border:#5b2430}
 body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border:#9fcabf;--font:'Bricolage Grotesque',sans-serif;--r:18px;--w:240px;--ratio:16/10}
@@ -34,9 +34,12 @@ body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border
 .media dialog{width:min(520px,94vw);max-height:90dvh;background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:var(--r);padding:20px}
 .media dialog::backdrop{background:#000a}#detail .cover{max-width:220px;margin:auto}
 #form label{display:grid;gap:4px;margin-bottom:10px}
-/* Videojuegos: consola */
-.games .show{background:linear-gradient(110deg,var(--surface) 55%,var(--accent));border-left:6px solid var(--accent)}
-.games .card:hover{border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+/* Videojuegos: arcade retro, bordes gruesos y sombras duras */
+.games .show,.games .card,.games #stats div,.games .main-btn{border:3px solid var(--border);box-shadow:5px 5px 0 var(--border)}
+.games .show{background:var(--surface);border-top:18px solid var(--accent)}
+.games h3{border-bottom:4px dashed var(--accent);padding-bottom:4px}
+.games .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent)}
+.games .badge{border-radius:0}
 /* Películas: marquesina y butacas */
 .movies h1{text-align:center;border:6px dotted var(--accent);padding:14px}
 .movies h3{text-align:center}.movies .show{border:3px double var(--accent)}
@@ -46,3 +49,4 @@ body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border
 .series h3{background:var(--accent);color:var(--on);display:inline-block;padding:4px 16px;border-radius:99px}
 .series .card{border-width:0 0 6px}
 @media(max-width:600px){.media{--w:min(72vw,var(--ratio-w,220px))}.games,.movies{--w:165px}.series{--w:250px}#stats b{font-size:1.15rem}.show .cover{width:80px}}
+html[data-universe] body.media.media{background-color:var(--bg)!important;background-image:none!important}
