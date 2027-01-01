@@ -83,7 +83,7 @@ function render() {
  </div></article>`).join("")}</div></section>`;
     }).join("") || `<p class="empty">${all().length ? "Nada coincide con tu búsqueda." : `Aún no hay nada aquí. Pulsa «+ Añadir ${C.one}».`}</p>`;
 
-    $("show").innerHTML = featured ? `<button type="button" class="show" data-id="${esc(featured.id)}" data-act="open">${cover(featured)}<span><span class="badge">${esc(featured.status)}</span><b>${esc(featured.title)}</b><em>${esc([featured.year, featured.platform, progress(featured), stars(featured)].filter(Boolean).join(" · "))}</em></span></button>` : "";
+    $("show").innerHTML = featured ? `<button type="button" class="feat" data-id="${esc(featured.id)}" data-act="open">${cover(featured)}<span><span class="badge">${esc(featured.status)}</span><b>${esc(featured.title)}</b><em>${esc([featured.year, featured.platform, progress(featured), stars(featured)].filter(Boolean).join(" · "))}</em></span></button>` : "";
 }
 
 function commit(msg) { saveData(msg); render(); }

@@ -10,7 +10,7 @@ body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border
 .tabs{display:flex;gap:4px;margin:12px 0;border-bottom:2px solid var(--border)}
 .tabs a{flex:1;text-align:center;padding:10px 4px;color:var(--muted);text-decoration:none;font-weight:700}
 .tabs a[aria-current]{color:var(--accent);box-shadow:0 3px var(--accent)}
-.media h1,.media h2,.media h3,.show b{font-family:var(--font)}
+.media h1,.media h2,.media h3,.feat b{font-family:var(--font)}
 .media h1{font-size:clamp(2rem,8vw,3.6rem);margin:12px 0}
 .media button,.media input,.media select,.media textarea{font:inherit;font-size:16px;min-height:42px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--ink);max-width:100%}
 .media button{cursor:pointer}.media button:disabled{opacity:.35}
@@ -20,8 +20,8 @@ body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border
 #stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
 #stats div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px 2px}
 #stats b{display:block;font-size:1.5rem;color:var(--accent)}#stats span{font-size:.75rem;color:var(--muted)}
-.media .show{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px}
-.show .cover{width:110px;flex:none}.show b{display:block;font-size:clamp(1.3rem,5vw,2.4rem);margin:6px 0}.show em{color:var(--muted)}
+.media .feat{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px}
+.feat .cover{width:110px;flex:none}.feat b{display:block;font-size:clamp(1.3rem,5vw,2.4rem);margin:6px 0}.feat em{color:var(--muted)}
 .shelf{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x proximity}
 .grid-view .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--w),100%),1fr))}
 .card{flex:0 0 var(--w);scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px;min-width:0}
@@ -35,18 +35,18 @@ body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border
 .media dialog::backdrop{background:#000a}#detail .cover{max-width:220px;margin:auto}
 #form label{display:grid;gap:4px;margin-bottom:10px}
 /* Videojuegos: arcade retro, bordes gruesos y sombras duras */
-.games .show,.games .card,.games #stats div,.games .main-btn{border:3px solid var(--border);box-shadow:5px 5px 0 var(--border)}
-.games .show{background:var(--surface);border-top:18px solid var(--accent)}
-.games h3{border-bottom:4px dashed var(--accent);padding-bottom:4px}
+.games .feat,.games .card,.games #stats div,.games .main-btn{border:3px solid var(--border);box-shadow:5px 5px 0 var(--border)}
+.games .feat{background:var(--surface);border-top:18px solid var(--accent)}
+.games h3{border-bottom:4px solid var(--accent);padding-bottom:4px}
 .games .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent)}
 .games .badge{border-radius:0}
 /* Películas: marquesina y butacas */
-.movies h1{text-align:center;border:6px dotted var(--accent);padding:14px}
-.movies h3{text-align:center}.movies .show{border:3px double var(--accent)}
-.movies .card{border-top:8px dashed var(--accent)}
+.movies h1{text-align:center;border-block:3px double var(--accent);padding:14px}
+.movies h3{text-align:center}.movies .feat{border:3px double var(--accent)}
+.movies .card{border-top:8px solid var(--accent)}
 /* Series: televisor y guía */
-.series .show{border:10px solid var(--ink);border-radius:32px}
+.series .feat{border:10px solid var(--ink);border-radius:32px}
 .series h3{background:var(--accent);color:var(--on);display:inline-block;padding:4px 16px;border-radius:99px}
 .series .card{border-width:0 0 6px}
-@media(max-width:600px){.media{--w:min(72vw,var(--ratio-w,220px))}.games,.movies{--w:165px}.series{--w:250px}#stats b{font-size:1.15rem}.show .cover{width:80px}}
+@media(max-width:600px){.media{--w:min(72vw,var(--ratio-w,220px))}.games,.movies{--w:165px}.series{--w:250px}#stats b{font-size:1.15rem}.feat .cover{width:80px}}
 html[data-universe] body.media.media{background-color:var(--bg)!important;background-image:none!important}
