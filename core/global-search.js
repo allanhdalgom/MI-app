@@ -72,6 +72,15 @@
             }
         } catch (err) {}
 
+        // Películas y Series
+        [["folio_movies", "Películas", "peliculas.html?movie=", "🎬"], ["folio_series", "Series", "series.html?serie=", "📺"]].forEach(([key, label, href, icon]) => {
+            try {
+                (JSON.parse(localStorage.getItem(key) || "{}").items || []).forEach((x) => {
+                    results.push({ title: x.title, subtitle: `${label} · ${x.status}`, snippet: String(x.notes || "").slice(0, 90), badge: label, href: href + encodeURIComponent(x.id), icon });
+                });
+            } catch (err) {}
+        });
+
         // Notas
         try {
             const data = JSON.parse(localStorage.getItem("worldCodex_notes_v1") || "{}");
@@ -163,7 +172,7 @@
             <div class="folio-gs-box" role="dialog" aria-label="Buscador global">
                 <div class="folio-gs-input-wrap">
                     <span>🔍</span>
-                    <input type="search" id="folio-gs-input" class="folio-gs-input" placeholder="Buscar en Compendio, Ideas Libres, Lecturas y Juegos...">
+                    <input type="search" id="folio-gs-input" class="folio-gs-input" placeholder="Buscar en Compendio, Ideas Libres, Lecturas, Juegos, Pelis y Series...">
                     <span class="folio-gs-kbd">ESC</span>
                 </div>
                 <div id="folio-gs-list" class="folio-gs-list"></div>

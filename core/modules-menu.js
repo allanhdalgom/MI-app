@@ -41,6 +41,26 @@ window.PERSONAL_MODULES = [
         icon: "🎮"
     },
     {
+        id: "movies",
+        title: "Películas",
+        subtitle: "Vistas y pendientes",
+        badge: "OCIO",
+        href: "peliculas.html",
+        gradient: "linear-gradient(155deg, #14110f 0%, #7a1f30 50%, #100c0c 100%)",
+        glow: "radial-gradient(circle at 50% 45%, #7a1f30, #0e0c0d 72%)",
+        icon: "🎬"
+    },
+    {
+        id: "series",
+        title: "Series",
+        subtitle: "Temporadas y episodios",
+        badge: "OCIO",
+        href: "series.html",
+        gradient: "linear-gradient(155deg, #14110f 0%, #1c655d 50%, #100c0c 100%)",
+        glow: "radial-gradient(circle at 50% 45%, #1c655d, #0e0c0d 72%)",
+        icon: "📺"
+    },
+    {
         id: "graph",
         title: "Grafo",
         subtitle: "Mapa de conexiones",

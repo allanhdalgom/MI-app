@@ -18,7 +18,7 @@
     }
 
     const activeUniverse = localStorage.getItem(UNIVERSE_KEY) || "canon";
-    const isModulePage = /(notas|lecturas|juegos|grafo)(\.html)?$/.test(window.location.pathname);
+    const isModulePage = /(notas|lecturas|juegos|peliculas|series|grafo)(\.html)?$/.test(window.location.pathname);
     document.documentElement.setAttribute("data-universe", isModulePage ? "canon" : activeUniverse);
 
     window.WORLD_CODEX_CONTEXT = {

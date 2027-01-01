@@ -96,7 +96,7 @@ function initFoldedEditor() {
 }
 
 // ---------- Respaldo de todo ----------
-const BACKUP_KEYS = ["worldCodexData", "worldCodexData_free", "worldCodex_notes_v1", "worldCodex_reads", "folio_games", "folio_module_overrides"];
+const BACKUP_KEYS = ["worldCodexData", "worldCodexData_free", "worldCodex_notes_v1", "worldCodex_reads", "folio_games", "folio_movies", "folio_series", "folio_module_overrides"];
 
 async function backupAll() {
     const data = {};

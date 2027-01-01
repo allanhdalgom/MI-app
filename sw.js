@@ -1,9 +1,9 @@
 /* Folio · service worker */
-const VERSION = "30";
+const VERSION = "31";
 const CACHE = "folio-v" + VERSION;
 
 const APP_SHELL = [
-    "./", "index.html", "section.html", "entry.html", "admin.html", "notas.html", "lecturas.html", "modules/graph/graph.js", "modules/games/games.css", "modules/games/games.js", "core/global-search.js", "grafo.html", "juegos.html",
+    "./", "index.html", "section.html", "entry.html", "admin.html", "notas.html", "lecturas.html", "modules/graph/graph.js", "modules/media/media.css", "modules/media/media.js", "peliculas.html", "series.html", "core/global-search.js", "grafo.html", "juegos.html",
     "style.css", "apps-script-config.js", "boot.js", "manifest.webmanifest",
     "core/registry.js", "core/utils.js", "core/sync.js", "core/theme.js",
     "core/modules-menu.js", "core/coverflow.css", "core/coverflow.js",

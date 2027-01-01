@@ -1,0 +1,48 @@
+body.media{--bg:#e9eef8;--surface:#fff;--ink:#101830;--muted:#56617d;--accent:#2348d8;--on:#fff;--border:#c3cde6;--font:'Chakra Petch',sans-serif;--r:6px;--w:170px;--ratio:3/4;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+[data-theme=dark] body.media{--bg:#090e1f;--surface:#141c36;--ink:#eef2ff;--muted:#9aa6c9;--accent:#5b8cff;--on:#06102b;--border:#2a365f}
+body.movies{--bg:#f8ecea;--ink:#2b0d12;--muted:#7d535a;--accent:#9d1b32;--border:#dfbcbc;--font:'Limelight',serif;--r:2px;--w:160px;--ratio:2/3}
+[data-theme=dark] body.movies{--bg:#1c070c;--surface:#2d0e15;--ink:#fff1dc;--muted:#c79d97;--accent:#f2b84b;--on:#2b0d12;--border:#5b2430}
+body.series{--bg:#dcefe9;--ink:#0c2e2b;--muted:#476965;--accent:#b84a12;--border:#9fcabf;--font:'Bricolage Grotesque',sans-serif;--r:18px;--w:240px;--ratio:16/10}
+[data-theme=dark] body.series{--bg:#082624;--surface:#0f3734;--ink:#e6fff8;--muted:#93bdb4;--accent:#ff9a52;--on:#2b1002;--border:#23615a}
+.media *{box-sizing:border-box}
+.wrap{max-width:1150px;margin:auto;padding:12px}
+.media .navbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:none;position:static}
+.tabs{display:flex;gap:4px;margin:12px 0;border-bottom:2px solid var(--border)}
+.tabs a{flex:1;text-align:center;padding:10px 4px;color:var(--muted);text-decoration:none;font-weight:700}
+.tabs a[aria-current]{color:var(--accent);box-shadow:0 3px var(--accent)}
+.media h1,.media h2,.media h3,.show b{font-family:var(--font)}
+.media h1{font-size:clamp(2rem,8vw,3.6rem);margin:12px 0}
+.media button,.media input,.media select,.media textarea{font:inherit;font-size:16px;min-height:42px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--ink);max-width:100%}
+.media button{cursor:pointer}.media button:disabled{opacity:.35}
+.media .main-btn{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+.media :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tools,.row{display:flex;flex-wrap:wrap;gap:6px}.tools{margin:16px 0}.tools input{flex:1;min-width:160px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+#stats div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px 2px}
+#stats b{display:block;font-size:1.5rem;color:var(--accent)}#stats span{font-size:.75rem;color:var(--muted)}
+.media .show{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px}
+.show .cover{width:110px;flex:none}.show b{display:block;font-size:clamp(1.3rem,5vw,2.4rem);margin:6px 0}.show em{color:var(--muted)}
+.shelf{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x proximity}
+.grid-view .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--w),100%),1fr))}
+.card{flex:0 0 var(--w);scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:8px;min-width:0}
+.card p{margin:6px 0;font-size:.85rem}.card .row button{flex:1;padding:6px}
+.media .open{display:block;width:100%;padding:0;border:0;background:none;text-align:left}.open strong{display:block;margin-top:6px;overflow-wrap:anywhere}
+.cover{position:relative;aspect-ratio:var(--ratio);display:grid;place-items:center;font-size:2.5rem;background:var(--border);border-radius:calc(var(--r) / 2 + 2px);overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 8px}
+.sub,.empty{color:var(--muted)}.notes{white-space:pre-wrap}
+.media dialog{width:min(520px,94vw);max-height:90dvh;background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:var(--r);padding:20px}
+.media dialog::backdrop{background:#000a}#detail .cover{max-width:220px;margin:auto}
+#form label{display:grid;gap:4px;margin-bottom:10px}
+/* Videojuegos: consola */
+.games .show{background:linear-gradient(110deg,var(--surface) 55%,var(--accent));border-left:6px solid var(--accent)}
+.games .card:hover{border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+/* Películas: marquesina y butacas */
+.movies h1{text-align:center;border:6px dotted var(--accent);padding:14px}
+.movies h3{text-align:center}.movies .show{border:3px double var(--accent)}
+.movies .card{border-top:8px dashed var(--accent)}
+/* Series: televisor y guía */
+.series .show{border:10px solid var(--ink);border-radius:32px}
+.series h3{background:var(--accent);color:var(--on);display:inline-block;padding:4px 16px;border-radius:99px}
+.series .card{border-width:0 0 6px}
+@media(max-width:600px){.media{--w:min(72vw,var(--ratio-w,220px))}.games,.movies{--w:165px}.series{--w:250px}#stats b{font-size:1.15rem}.show .cover{width:80px}}
